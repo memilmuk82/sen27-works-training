@@ -94,3 +94,9 @@ body:has(#overlay:not([hidden])):has(.works) #trailPanel{visibility:hidden}
 @media(max-width:1050px){.w-conv.pf .w-split{flex-direction:column}.w-conv.pf .w-file{display:block;width:auto;height:250px;border-left:0;border-top:1px solid #f0f1f3;order:-1;border-bottom:1px solid #f0f1f3;overflow:auto}.w-conv.pf .w-file p{margin-top:30px}.w-conv.pf .w-files{padding-top:0}.w-conv.pf .w-talk{min-height:0}}
 @media(max-width:620px){.w-conv.pf .w-file{height:170px}.w-side:has(.w-mk) .w-new{display:block}.works .w-side .w-new{display:block}.f-head,.works .f-item{grid-template-columns:minmax(0,1fr) 50px}.f-head span:nth-child(2),.f-item span:nth-child(2){display:none}.f-win label{display:none}.f-win footer{justify-content:flex-end}.w-frow{padding-left:14px}.w-frow>i{display:none}.w-frow>span{margin-left:10px}}
 #trailPanel .b-ask small{flex-basis:100%;font-size:13px;color:#e4edff;font-weight:400}
+
+/* 학생 메시지: S05~S09 캡처 기준 */
+.stu .w-rooms .w-name{font-weight:700}.stu .w-rooms .w-name em{font-weight:400;color:#676e77}.stu .w-rooms .w-name small{font-weight:400}.stu .w-title small{color:#676e77}.stu .w-title small em{color:#0c64e0;font-style:normal;margin-right:4px}.w-side>.w-copy{margin-top:auto}
+@media(min-width:1051px){.stu .w-file{flex:0 0 51.5%;width:51.5%}}
+.w-quote{position:relative}.w-quote::before{content:"";position:absolute;left:-24px;right:-24px;top:-1px;border-top:1px solid #e6e8eb}.w-compose:has(.w-quote) .w-dots{top:65px}.w-quote{background:none;border:0;border-radius:0;padding:11px 0 24px;margin:0;gap:12px}.w-quote .w-av{width:36px;height:36px}.w-quote+.w-inp{border-radius:16px}.w-quote b{line-height:17px}.w-quote span{font-size:14px;line-height:20px}
+@media(max-width:620px){.w-quote::before{left:-10px;right:-10px}}

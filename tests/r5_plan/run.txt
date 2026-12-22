@@ -1,14 +1,14 @@
 {"name":"todoCheck 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"calStudent 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"todoStudent 1366x768","status":"PASS","end":"DONE","bad":""}
-{"name":"surveyShare 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyStudent 1366x768","status":"PASS","end":"DONE","bad":""}
-{"name":"calStudent 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"surveyShare 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"calTeacher 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"calStudent 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"todoTeacher 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"todoCheck 1920x1080","status":"PASS","end":"DONE","bad":""}
-{"name":"calTeacher 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"todoStudent 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"calTeacher 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyStudent 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"calStudent 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"todoTeacher 1920x1080","status":"PASS","end":"DONE","bad":""}
@@ -17,8 +17,8 @@
 {"name":"todoCheck 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"todoStudent 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"calTeacher 1024x600","status":"PASS","end":"DONE","bad":""}
-{"name":"todoTeacher 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyStudent 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"todoTeacher 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyShare 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyMake 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"calStudent 768x1024","status":"PASS","end":"DONE","bad":""}
@@ -26,47 +26,47 @@
 {"name":"todoStudent 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"calTeacher 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyStudent 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"calStudent 375x812","status":"PASS","end":"DONE","bad":""}
-{"name":"todoTeacher 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyShare 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyMake 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"calStudent 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"todoTeacher 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"todoCheck 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"todoStudent 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"calTeacher 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyStudent 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"todoTeacher 375x812","status":"PASS","end":"DONE","bad":""}
-{"name":"surveyMake 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"X 일정: 다른 반 학생 초대","status":"PASS","got":[true,true]}
 {"name":"surveyShare 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"X 일정: 공개로 저장","status":"PASS","got":[true,1]}
-{"name":"X 일정: 거절 뒤 수락","status":"PASS","got":[4,true,"DONE"]}
+{"name":"X 일정: 다른 반 학생 초대","status":"PASS","got":[true,true]}
 {"name":"X 일정: 참석자 없이 저장","status":"PASS","got":[true]}
+{"name":"X 일정: 거절 뒤 수락","status":"PASS","got":[4,true,"DONE"]}
+{"name":"surveyMake 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"X 할 일: 제목 없이 저장","status":"PASS","got":[1,true]}
-{"name":"X 할 일: 내 이름 남김","status":"PASS","got":[true]}
 {"name":"surveyMake 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 할 일: 내 이름 남김","status":"PASS","got":[true]}
 {"name":"X 할 일: 기한 없음","status":"PASS","got":[true]}
-{"name":"X 설문: 전체 대상으로 완료","status":"PASS","got":[true]}
 {"name":"X 설문: 공유에서 메일 선택","status":"PASS","got":[4,3,0]}
-{"name":"X 일정: 저장 4초 뒤 학생 수락","status":"PASS","got":[true]}
 {"name":"X 설문: 빈 항목으로 완료","status":"PASS","got":[true,10]}
-{"name":"X 설문: 다른 반 학생을 골랐다 빼기","status":"PASS","got":[true,"DONE"]}
+{"name":"X 설문: 전체 대상으로 완료","status":"PASS","got":[true]}
 {"name":"X 설문: 답 없이 제출","status":"PASS","got":[true,4]}
-{"name":"X 설문: 응답 두 명 도착, 결과 비율","status":"PASS","got":[true,true]}
 {"name":"X 설문: 멤버 없이 완료","status":"PASS","got":[true,0]}
-{"name":"X 설문: 공유 전 결과 열기","status":"PASS","got":[3,true,"DONE"]}
+{"name":"X 일정: 저장 4초 뒤 학생 수락","status":"PASS","got":[true]}
+{"name":"X 설문: 응답 두 명 도착, 결과 비율","status":"PASS","got":[true,true]}
 {"name":"X 설문: 세 명으로 완료","status":"PASS","got":[true]}
+{"name":"X 설문: 공유 전 결과 열기","status":"PASS","got":[3,true,"DONE"]}
+{"name":"X 설문: 다른 반 학생을 골랐다 빼기","status":"PASS","got":[true,"DONE"]}
+{"name":"X 설문: HTML 입력","status":"PASS","got":[0]}
 {"name":"X 할 일 확인: 끝나지 않은 일, 틀린 답 뒤 정답","status":"PASS","got":[true,3,true,"DONE"]}
 {"name":"X 키보드만: 할 일 확인","status":"PASS","got":["DONE"]}
-{"name":"X 설문: HTML 입력","status":"PASS","got":[0]}
 {"name":"X 초기화 뒤 응답 요청 실습 자리 유지","status":"PASS","got":[1]}
-{"name":"X 설문: Esc로 창 닫기","status":"PASS","got":[0,0,14]}
-{"name":"X 설문: CSV 창을 Esc로 닫고 다시","status":"PASS","got":[8,7,0,"DONE"]}
-{"name":"X 설문: 실명으로 완료","status":"PASS","got":[true]}
-{"name":"X 설문: 중복 응답을 켜고 완료","status":"PASS","got":[true]}
 {"name":"X 키보드만: 설문 응답","status":"PASS","got":["DONE"]}
-{"name":"X 설문: 결과 공개를 켠 채 돌아가기","status":"PASS","got":[21,true,1,"DONE"]}
-{"name":"X 키보드만: 일정 응답","status":"PASS","got":["DONE"]}
+{"name":"X 설문: CSV 창을 Esc로 닫고 다시","status":"PASS","got":[8,7,0,"DONE"]}
+{"name":"X 설문: Esc로 창 닫기","status":"PASS","got":[0,0,14]}
 {"name":"X 키보드만: 설문 공유","status":"PASS","got":["DONE"]}
+{"name":"X 키보드만: 일정 응답","status":"PASS","got":["DONE"]}
 {"name":"X 키보드만: 할 일 완료","status":"PASS","got":["DONE"]}
+{"name":"X 설문: 실명으로 완료","status":"PASS","got":[true]}
 {"name":"X 키보드만: 설문 만들기","status":"PASS","got":["DONE"]}
+{"name":"X 설문: 결과 공개를 켠 채 돌아가기","status":"PASS","got":[21,true,1,"DONE"]}
+{"name":"X 설문: 중복 응답을 켜고 완료","status":"PASS","got":[true]}
 PASS 71 / 71

@@ -40,7 +40,7 @@ Object.assign(tasks,{
    {target:W('csv-save'),keep:'.v-csv button',text:'저장을 누릅니다.',why:'익명 설문의 파일에도 응답 시간이 남습니다. 공유할 때 조심하세요.',done:()=>sv().got}]},
  surveyStudent:{role:'학생',app:'survey',title:'받은 설문에 응답하기',desc:'받은 설문을 열어 답을 고르고 제출합니다.',end:'설문을 제출했습니다.',wrong:()=>'',
   steps:[...openApp('survey','설문'),
-   {target:()=>sv().at===0?W('sv-open'):W('sv-at','0'),text:'받은 설문에서 제목을 누릅니다.',done:()=>sv().sent||sv().v==='ans'},
+   {target:()=>sv().at===0?W('sv-open'):W('sv-at','0'),keep:W('sv-title'),text:'받은 설문에서 응답하기를 누릅니다.',done:()=>sv().sent||sv().v==='ans'},
    {target:'.v-qa [role=radiogroup]',again:true,keep:'.v-qa h3',text:'원하는 답을 누릅니다.',done:()=>sv().sent||sv().ans>=0&&sv().v==='ans'},
    {target:W('send'),text:'제출을 누릅니다.',why:'제출해야 응답이 전달됩니다.',done:()=>sv().sent}]}
 });

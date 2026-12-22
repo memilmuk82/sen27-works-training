@@ -63,3 +63,16 @@
 .h-c h2 small{font-weight:400;font-size:13px;color:#3f4247;position:relative;top:2px}.h-c h2 .w-tri{width:4px;height:4px}.h-m small{font-size:13px;line-height:22px}.h-m svg{margin-right:1px;margin-left:16px}.h-e{margin-top:27px}.h-e small{font-size:13.5px;line-height:24px}.h-o{color:#202124}
 .h-red{position:absolute;width:8px;height:8px;border-radius:50%;background:#dc1432;margin:-2px 0 0 -7px}.h-c.l>.h-all.go{left:calc(50% + 4px);right:12px;background:#0c64e0;border-color:#0c64e0;color:#fff}.h-c.a>div span{color:#33363b}.h-c.b p{letter-spacing:-.2px;line-height:21px}
 .h-o+.h-m{margin-top:10px}.works .w-pin{top:1px}.w-apps::-webkit-scrollbar{width:8px}.w-apps::-webkit-scrollbar-thumb{background:#c1c3c6;border-radius:4px}.w-apps::-webkit-scrollbar-button{display:none}
+
+/* 학생 화면: S01~S25 캡처 기준 */
+.h-c.h-sky{display:flex;align-items:center;height:44px;padding:0 12px 0 14px;font-size:13px}.h-sky b{margin-left:9px}.h-sky>i{height:10px;margin:0 7px;border-left:1px solid #dbdee1}.h-sky>svg:last-child{width:16px;margin-left:auto;color:#676e77}.h-nil{display:grid;justify-items:center;gap:19px;margin-top:180px;color:#676e77}
+.stu .c-grid p,.stu.works .c-ev{color:#9a4fd6}.stu .c-grid .green{background:#bb74f0;color:#fff}.stu.works .c-ev:hover{background:#f7effe}
+.stu .w-nav u{text-decoration:none;color:#0c64e0;font-weight:400;margin-left:-7px}
+.t-nil{text-align:center;overflow:hidden}.t-nil svg{display:block;margin:180px auto 19px}.t-nil b{font-size:16px;line-height:24px;font-weight:700}.t-det.t-nil>p{color:#676e77;margin-top:5px}.t-item b.new{position:relative;overflow:visible}.t-item b.new::before{content:"";position:absolute;left:-10px;top:5px;width:5px;height:5px;border-radius:50%;background:#dc1432}.t-bar .s{font-size:14px;margin-right:9px;display:flex;align-items:center;gap:3px}.t-log div b{font-weight:700}
+.stu .w-main .w-empty{margin-top:180px}
+@media(max-width:620px){.h-c.h-sky{display:flex}.t-nil{display:none}}
+.stu.works .k-ev{background:#cb94f4;border-left-color:#bb74f0}.stu .k-bar:not(.gray){background:#bb74f0}.stu.works button.k-ev:hover{background:#bd80ec}
+@media(min-width:621px){.stu .w-bside .w-scroll{display:flex;flex-direction:column}.stu .w-bside .w-scroll>*{flex:none}.stu .w-bside .w-copy{margin-top:auto}.stu.works .w-leaf,.stu.works .w-fold,.stu.works .w-tomain{height:28px;min-height:28px}.stu .w-side:has(.w-rooms){display:flex;flex-direction:column}.stu .w-side:has(.w-rooms)>*{flex:none}.stu .w-side:has(.w-rooms)>.w-copy{margin-top:auto}}
+.stu .w-main .w-rows{border-bottom:1px solid #f0f0f0;padding-bottom:12px}
+@media(max-width:620px){.stu .w-side>.w-copy{display:none}}
+.stu .c-det h2 i{background:#bb74f0}

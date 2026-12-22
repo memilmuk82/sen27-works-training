@@ -27,7 +27,6 @@ Object.assign(tasks,{
    {target:atBoard(W('mine')),text:'왼쪽 내 게시글을 누릅니다.',why:'같은 제목이 보이고 ‘작성중’ 표시가 없으면 등록된 것입니다.',done:()=>chat.board.seen}]},
  boardStudent:{role:'학생',app:'board',title:'우리 반 게시판에서 글 읽기',desc:'우리 반 게시판을 찾아 준비물 안내를 읽습니다.',end:'우리 반 게시판에서 준비물 안내를 읽었습니다.',wrong:()=>'',
   steps:[...openBoard,
-   {target:W('all'),text:'왼쪽 전체 게시판을 누릅니다.',done:()=>chat.board.open||!!chat.board.sel},
-   {target:atBoard(W('board','b1')),text:'학급게시판에서 3학년 1반을 누릅니다.',done:()=>chat.board.sel==='b1'},
+   {target:()=>chat.board.open||chat.board.res!==null?atBoard(W('board','b1'))():W('all'),text:'왼쪽 전체 게시판 아래 학급게시판에서 3학년 1반을 누릅니다.',done:()=>chat.board.sel==='b1'},
    {target:W('post'),text:'준비물 안내 글의 제목을 누릅니다.',why:'글이 안 보이면 담임 선생님께 읽기 권한을 확인해 달라고 합니다.',done:()=>chat.board.seen}]}
 });
