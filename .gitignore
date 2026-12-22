@@ -1,0 +1,6 @@
+node_modules/
+dist/
+SEN27_모의실습_R5_확인용.html
+tests/**/*.png
+tests/**/*.html
+tests/**/results.json

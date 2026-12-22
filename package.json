@@ -1,0 +1,14 @@
+{
+  "name": "sen27-works-training",
+  "version": "5.0.0",
+  "private": true,
+  "description": "2027 SEN스쿨 네이버웍스 모의 실습",
+  "scripts": {
+    "build": "node src/build.js",
+    "start": "node tests/server.js dist",
+    "test": "bash tests/all.sh"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
