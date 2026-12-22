@@ -48,6 +48,8 @@ rep("function advance(e){\n if(!trail||trail.fail)return;","function advance(e){
 rep("function commitInput(){if(!trail||trail.fail)return;","function commitInput(){if(!trail||trail.fail||tasks[trail.key].role)return;");
 rep("if(e.key==='Escape'&&trail&&!trail.fail&&","if(e.key==='Escape'&&trail&&!trail.fail&&!tasks[trail.key].role&&");
 rep("$('#trailMissing').hidden=false}if(scroll){","$('#trailMissing').hidden=false}if(scroll&&page==='works'&&step.top)main.querySelectorAll('*').forEach(el=>{if(el.scrollTop)el.scrollTop=0});else if(scroll&&page==='works')mark.scrollIntoView({block:'nearest',behavior:'instant'});else if(scroll){");
+/* 누르는 동안에는 화면을 옮기지 않는다. 옮기면 뗄 때 다른 곳에 놓여 클릭이 사라진다 */
+rep("function paint(scroll=false){","let pressing=false;for(const [n,v] of [['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(n,()=>{pressing=v},true);\nfunction paint(scroll=false){if(pressing)scroll=false;");
 rep("window.addEventListener('resize',arrange);","window.addEventListener('resize',arrange);document.addEventListener('scroll',e=>{if(!panel.contains(e.target))arrange()},true);");
 /* 실습 선택 화면 */
 const a=s.indexOf(" const list=main.querySelector('.unit-list');"),z=s.indexOf(" const intro=main.querySelector('.intro');");if(a<0||z<a)throw Error('portal');

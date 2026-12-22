@@ -137,7 +137,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Tab'&&dim){const l=[...wTabs(dim),...($('#trailPanel').hidden?[]:wTabs($('#trailPanel')))],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?-1:1)+(i<0&&e.shiftKey?1:0)+l.length)%l.length]?.focus();return}
  if(e.key==='Escape'&&chat.view==='board'&&chat.board.pick){wBoardClick('pick-x');onWorks();return}
  if(e.key==='Escape'&&chat.board.preview){wBoardClick('edit-again');onWorks();return}
- if(e.key==='Escape'&&chat.view==='cal'&&(chat.cal.list||chat.cal.det)){wCalClick(chat.cal.list?'ppl-x':'det-x');onWorks();return}
+ if(e.key==='Escape'&&chat.view==='cal'&&(chat.cal.list||chat.cal.det)){wCalClick(chat.cal.list?'ppl-x':chat.cal.mode==='info'?'info-x':'det-x');onWorks();return}
  if(e.key==='Escape'&&chat.view==='survey'){const s=chat.survey,x=s.csv?'csv-x':s.share?'share-x':s.book?'book-x':s.comp?'comp-x':s.kind?'kind-x':s.menu?'sv-new':'';if(x){wSurveyClick(x);onWorks();return}}
  if(e.key==='Escape'&&chat.view==='todo'&&chat.todo.dlg){wTodoClick('todo-x');onWorks();return}
  if(e.key==='Escape'&&chat.view==='message'){const x=chat.fx,k=x.mem?'mem-x':x.win?'win-x':x.send?'send-x':'';if(k){wFileClick(k);onWorks();return}if(fShut()){render();onWorks();return}}
