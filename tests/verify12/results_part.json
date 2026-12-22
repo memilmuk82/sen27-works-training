@@ -1,0 +1,422 @@
+[
+ {
+  "group": "배율 100%",
+  "name": "calStudent",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "msgStudent",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "todoCheck",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "surveyStudent",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "todoStudent",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "calTeacher",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "calView",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "msgNew",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "boardFind",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "surveyShare",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "msgTeacher",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "msgFind",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "todoTeacher",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "boardStudent",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "msgFile",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "leader",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "groupInfo",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "surveyMake",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "limit",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "booking",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "boardTeacher",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "org",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "calFind",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "member",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "perm",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "group",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "lookup",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "calStudent",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "todoCheck",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "todoStudent",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "category",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "calTeacher",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "surveyStudent",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "calendar",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100%",
+  "name": "board",
+  "size": "1366x768",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "msgStudent",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "surveyShare",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "todoTeacher",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "calView",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "msgNew",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "boardFind",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "msgTeacher",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "msgFind",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "boardStudent",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "leader",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "groupInfo",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "limit",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "booking",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "msgFile",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "surveyMake",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "org",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "boardTeacher",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "calFind",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "member",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "perm",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "lookup",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "group",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "category",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "calendar",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ },
+ {
+  "group": "배율 100% FHD",
+  "name": "board",
+  "size": "1920x1080",
+  "status": "PASS",
+  "ellipsis": ""
+ }
+]
