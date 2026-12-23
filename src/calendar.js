@@ -1,5 +1,5 @@
 /* ===== 교사·학생 공통 입력과 사람 검색, 캘린더 화면. 모든 이름은 가상이며 새로고침하면 사라진다. ===== */
-const wNames={home:'홈',message:'메시지',board:'게시판',cal:'캘린더',todo:'할 일',survey:'설문'};
+const wNames={home:'홈',message:'메시지',board:'게시판',cal:'캘린더',todo:'할 일',survey:'설문',mail:'메일',book:'주소록'};
 const wFolk=[{id:'s1',n:'학생 A',d:'3학년 1반',m:'student01@example.com'},{id:'s2',n:'학생 A',d:'3학년 2반',m:'student31@example.com'},{id:'s3',n:'학생 B',d:'3학년 1반',m:'student02@example.com'},{id:'s4',n:'학생 C',d:'3학년 1반',m:'student03@example.com'}],wFolkOf=id=>id==='me'?{id,n:'교사 A',d:'교무부'}:wFolk.find(p=>p.id===id);
 const wLook=q=>{const k=q.replace(/\s/g,'');return k.length<2?[]:wFolk.filter(p=>(p.n+p.d).replace(/\s/g,'').toUpperCase().includes(k.toUpperCase()))};
 const wDrop=st=>{const l=wLook(st.q).filter(p=>!st.who.includes(p.id)),q=st.q.trim(),mark=n=>{const i=n.toUpperCase().indexOf(q.toUpperCase());return i<0?html(n):html(n.slice(0,i))+'<em>'+html(n.slice(i,i+q.length))+'</em>'+html(n.slice(i+q.length))};return q.length<2?'':'<div class="w-drop"><div>'+(l.map(p=>wBtn('pick',p.n+' '+p.d,'<i class="w-av g">'+p.n[0]+'</i><span><b>'+mark(p.n)+'</b><small>'+p.d+'<u></u>연습학교<u></u>'+p.m+'</small></span>','',p.id)).join('')||'<p class="w-none">검색 결과가 없습니다.</p>')+'</div><footer><i class="c-chk on"></i>프로필 이미지 표시</footer></div>'};

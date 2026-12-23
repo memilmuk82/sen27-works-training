@@ -1,0 +1,58 @@
+{"name":"mailCheck 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"mailRead 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"svcFind 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"mailTo 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"bookFind 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"mailFile 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"bookOrg 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"svcFind 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"mailReply 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"mailRead 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"bookFind 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"mailCheck 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"mailTo 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"bookOrg 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"mailFile 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"mailReply 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"svcFind 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailRead 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"bookFind 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailCheck 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"bookOrg 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailTo 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailReply 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailRead 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"svcFind 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"mailFile 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"mailTo 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"bookFind 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"mailCheck 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"bookOrg 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"svcFind 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"mailReply 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"mailRead 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"mailFile 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"mailTo 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"mailCheck 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"bookOrg 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"bookFind 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 감출 사람을 참조에","status":"PASS","got":[true,""]}
+{"name":"X 동명이인을 고름","status":"PASS","got":[true,""]}
+{"name":"mailFile 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"mailReply 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 답장 대신 전체답장","status":"PASS","got":[true,""]}
+{"name":"X 감출 사람을 참조로 보냄","status":"PASS","got":[true,""]}
+{"name":"X 다른 메일에 답장","status":"PASS","got":[true,""]}
+{"name":"X 다른 메일을 취소","status":"PASS","got":[true,""]}
+{"name":"X 없는 말로 검색","status":"PASS","got":[true,""]}
+{"name":"X 교무부 교사 B","status":"PASS","got":[true,""]}
+{"name":"X 첨부 없이 보냄","status":"PASS","got":[true,""]}
+{"name":"X 다른 사람과 대화","status":"PASS","got":[true,""]}
+{"name":"X 초안을 첨부","status":"PASS","got":[true,""]}
+{"name":"X 받는사람 없이 보내기 거절","status":"PASS","got":[true,1]}
+{"name":"X 삭제하면 휴지통으로","status":"PASS","got":[0,1]}
+{"name":"X 외부 메일은 취소 단추가 없다","status":"PASS","got":[0,true]}
+{"name":"X HTML 입력","status":"PASS","got":0}
+{"name":"X Escape로 확인 창 닫기","status":"PASS","got":[0,5]}
+{"name":"X 임시저장 뒤 이어 쓰기","status":"PASS","got":["[연습] 3월 학년 회의 자료",5]}
+PASS 57 / 57

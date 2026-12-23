@@ -1,12 +1,12 @@
 {"name":"msgRooms 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"boardAlarm 1366x768","status":"PASS","end":"DONE","bad":""}
-{"name":"msgMention 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"msgFix 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"msgMention 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"msgTools 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"boardNotice 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"todoKinds 1366x768","status":"PASS","end":"DONE","bad":""}
-{"name":"calRepeat 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"calEdit 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"calRepeat 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"calFree 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"calRoom 1366x768","status":"PASS","end":"DONE","bad":""}
 {"name":"msgRooms 1920x1080","status":"PASS","end":"DONE","bad":""}
@@ -19,8 +19,8 @@
 {"name":"boardNotice 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"calRepeat 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"todoKinds 1920x1080","status":"PASS","end":"DONE","bad":""}
-{"name":"calFree 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"calEdit 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"calFree 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"calRoom 1920x1080","status":"PASS","end":"DONE","bad":""}
 {"name":"msgRooms 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyRepeat 1920x1080","status":"PASS","end":"DONE","bad":""}
@@ -36,55 +36,55 @@
 {"name":"calFree 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"calRoom 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"msgRooms 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"surveyRepeat 1024x600","status":"PASS","end":"DONE","bad":""}
-{"name":"msgMention 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"todoRoom 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"surveyRepeat 1024x600","status":"PASS","end":"DONE","bad":""}
 {"name":"msgTools 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"msgMention 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"msgFix 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"boardAlarm 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"boardNotice 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"todoKinds 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"calRepeat 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"calFree 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"todoKinds 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"calEdit 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"calFree 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"calRoom 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"msgRooms 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyRepeat 768x1024","status":"PASS","end":"DONE","bad":""}
-{"name":"msgMention 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"todoRoom 768x1024","status":"PASS","end":"DONE","bad":""}
 {"name":"msgTools 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"msgFix 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgMention 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"boardAlarm 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"boardNotice 375x812","status":"PASS","end":"DONE","bad":""}
-{"name":"calRepeat 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"calEdit 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"calRepeat 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"todoKinds 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"calFree 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"X 교직원 방에 전송","status":"PASS","got":[true,""]}
 {"name":"calRoom 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"X 인용만 하고 이름을 부르지 않음","status":"PASS","got":[true,""]}
 {"name":"X 다른 학생 글에 답장","status":"PASS","got":[true,""]}
-{"name":"X 공지 없이 등록","status":"PASS","got":[true,""]}
-{"name":"X 고쳤지만 장소가 다름","status":"PASS","got":[true,""]}
 {"name":"X 고칠 글을 회수","status":"PASS","got":[true,""]}
+{"name":"X 공지 없이 등록","status":"PASS","got":[true,""]}
 {"name":"todoRoom 375x812","status":"PASS","end":"DONE","bad":""}
 {"name":"surveyRepeat 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 고쳤지만 장소가 다름","status":"PASS","got":[true,""]}
 {"name":"X 예약 없이 등록","status":"PASS","got":[true,""]}
 {"name":"X 필독까지 켬","status":"PASS","got":[true,""]}
 {"name":"X 전체를 수정","status":"PASS","got":[true,""]}
-{"name":"X 종료일 없이 저장","status":"PASS","got":[true,""]}
 {"name":"X 반복 없이 저장","status":"PASS","got":[true,""]}
+{"name":"X 종료일 없이 저장","status":"PASS","got":[true,""]}
 {"name":"X 겹치는 시간에 저장","status":"PASS","got":[true,""]}
-{"name":"X 이후를 모두 삭제","status":"PASS","got":[true,""]}
 {"name":"X 설비 없이 저장","status":"PASS","got":[true,""]}
+{"name":"X 이후를 모두 삭제","status":"PASS","got":[true,""]}
 {"name":"X 설정 없이 완료","status":"PASS","got":[true,""]}
 {"name":"X 공동 관리 켬","status":"PASS","got":[true,""]}
 {"name":"X 방 없이 저장","status":"PASS","got":[true,""]}
 {"name":"X 모두 완료로 저장","status":"PASS","got":[true,""]}
-{"name":"X 할 일로 보내기로 창 열기","status":"PASS","got":["[연습] 교실 청소 도구가 부족합니다.",true]}
+{"name":"X 하루만 바뀐다","status":"PASS","got":["my14 오후 03:00","my28 오후 04:00"]}
 {"name":"X 창 닫기와 Escape","status":"PASS","got":[0,0,5]}
 {"name":"X 회색 시간은 거절","status":"PASS","got":[true,5]}
-{"name":"X 하루만 바뀐다","status":"PASS","got":["my14 오후 03:00","my28 오후 04:00"]}
+{"name":"X 할 일로 보내기로 창 열기","status":"PASS","got":["[연습] 교실 청소 도구가 부족합니다.",true]}
 {"name":"X 지난 시간 예약 거절","status":"PASS","got":[true,1]}
 {"name":"X 저장 뒤 달력과 상세","status":"PASS","got":[2,true,true]}
 {"name":"X HTML 입력","status":"PASS","got":0}

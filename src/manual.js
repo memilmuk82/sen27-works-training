@@ -3,6 +3,7 @@
 const manualBase={공통:'https://docs.google.com/presentation/d/1lSfq8OCu61m0b20svnbDXE3dMaA9yJfkLXAyQHjJUGk/preview?slide=id.p',관리자:'https://docs.google.com/presentation/d/19_YmL-RH2DpdTpdwqvkVCutCqM22zfUglv5F02A16Bs/preview?slide=id.p'};
 const manualPage={msgTeacher:25,msgNew:27,msgFile:29,msgFind:31,msgStudent:36,boardFind:49,boardStudent:50,boardTeacher:51,calView:59,calTeacher:60,calStudent:64,todoTeacher:75,todoStudent:78,todoCheck:80,surveyMake:84,surveyShare:91,surveyStudent:92,
  msgRooms:34,msgTools:40,msgMention:41,msgFix:42,boardNotice:55,boardAlarm:57,calRepeat:66,calFree:68,calRoom:70,calEdit:72,todoKinds:74,todoRoom:81,surveyRepeat:96,
+ svcFind:8,mailRead:19,mailTo:20,mailReply:21,mailFile:22,mailCheck:23,bookOrg:98,bookFind:99,
  org:4,member:6,leader:7,group:8,groupInfo:9,perm:10,lookup:11,category:12,board:13,limit:14,calFind:16,calendar:17,booking:18};
 const manualUrl=k=>{const b=manualBase[tasks[k].role?'공통':'관리자'],n=manualPage[k];return b&&n?b+n:''};
 const manualTag=(k,cls)=>{const u=manualUrl(k);return u?'<a class="'+cls+'" href="'+u+'" target="_blank" rel="noopener" aria-label="'+html(tasks[k].title)+' 매뉴얼 '+manualPage[k]+'쪽, 새 탭에서 열림">매뉴얼 '+manualPage[k]+'쪽 보기</a>':''};
