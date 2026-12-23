@@ -54,7 +54,7 @@ Object.assign(tasks,{
    {target:backTo('t1','m-re','다시보내기'),text:'위쪽 다시보내기를 누릅니다.',why:'보낸 메일의 내용이 그대로 들어간 새 메일이 열립니다.',done:reSend}]},
  mailFile:{role:'교사',app:'mail',ready:'file',title:'첨부파일이 있는 메일 보내기',desc:'회의 자료의 최종본을 첨부하고, 받는 사람과 파일을 다시 본 뒤 보냅니다.',end:'최종본을 첨부해 교사 C에게 보냈습니다. 보낸메일함에서 다시 볼 수 있습니다.',failTitle:'보낸 메일이 과제와 다릅니다',
   wrong:()=>{const m=sentM();return !m?'':!m.f?'파일을 첨부하지 않고 보냈습니다.':m.f!==F1?'초안을 첨부했습니다. 보내기 전에 파일 이름과 버전을 확인하세요.':!sameWho([...m.to,...m.cc,...m.bcc],['m3'])?'받는 사람이 '+names([...m.to,...m.cc,...m.bcc])+'입니다. 교사 C에게만 보내야 합니다.':m.body.trim().length<2?'본문 없이 보냈습니다. 무엇을 해 달라는지 함께 적어야 합니다.':''},
-  fix:()=>mw()?.f===F0?[W('m-unf'),'초안을 첨부했습니다. 파일 이름 옆 ×를 눌러 빼고 최종본을 고르세요.']:null,
+  fix:()=>mw()?.f===F0?[W('m-unf','1'),'초안을 첨부했습니다. 파일 이름 앞 ×를 눌러 빼고 최종본을 고르세요.']:null,
   steps:[
    {target:W('m-new'),text:'왼쪽 위 메일쓰기를 누릅니다.',done:()=>!!mw()||!!sentM()},
    {target:pickT('to','m3'),keep:'.w-drop button',text:'받는사람에 교사 C를 쓰고 소속을 확인해 고릅니다.',done:()=>!!sentM()||mw()?.to.includes('m3')},
@@ -65,15 +65,15 @@ Object.assign(tasks,{
    {target:W('win-at',F1),keep:'.f-item',text:'두 파일의 이름을 비교하고 최종본을 누릅니다.',done:()=>!!sentM()||ml().win?.on===F1||mw()?.f===F1},
    {target:W('win-ok'),text:'열기를 누릅니다.',done:()=>!!sentM()||mw()?.f===F1},
    {target:W('m-send'),keep:'.m-f .chip',text:'받는 사람과 첨부 파일을 다시 보고 보내기를 누릅니다.',done:()=>!!sentM()}]},
- mailCheck:{role:'교사',app:'mail',ready:'check',title:'읽었는지 확인하고 잘못 보낸 메일 취소하기',desc:'받는 사람별로 읽은 시간을 보고, 다른 부서로 잘못 보낸 메일을 취소합니다.',end:'읽지 않은 사람을 확인하고 잘못 보낸 메일을 취소했습니다. 외부 주소로 보낸 메일은 취소할 수 없습니다.',failTitle:'결과가 과제와 다릅니다',
+ mailCheck:{role:'교사',app:'mail',ready:'check',title:'읽었는지 확인하고 잘못 보낸 메일 취소하기',desc:'받는 사람별로 읽은 시간을 보고, 다른 부서로 잘못 보낸 메일을 취소합니다.',end:'읽지 않은 사람을 확인하고 잘못 보낸 메일을 취소했습니다. 외부 주소로 보낸 메일은 취소해도 상대 메일함에 남습니다.',failTitle:'결과가 과제와 다릅니다',
   wrong:()=>ml().off.some(x=>x!=='t2:m2')?'취소하면 안 되는 메일을 취소했습니다. 교육정보부 장비 점검표 메일만 취소해야 합니다.':'',
   steps:[
    {target:W('m-box','sent'),keep:W('m-box','check'),text:'왼쪽 보낸메일함을 누릅니다.',why:'보낸 메일의 제목과 시간을 확인합니다.',done:()=>!!ml().saw.sent},
    {target:W('m-box','check'),text:'왼쪽 수신확인을 누릅니다.',done:()=>!!ml().saw.check},
-   {target:()=>main.querySelector('.m-check')?W('m-more','t1'):W('m-box','check'),text:'3월 학년 회의 자료의 받는 사람을 눌러 펼칩니다.',done:()=>!!ml().saw.mt1},
-   {target:()=>!main.querySelector('.m-check')?W('m-box','check'):W('m-more','t1'),keep:'.rw.sub span',text:'아직 읽지 않은 사람은 누구인가요?',ask:{id:'read',no:'읽은 시간 칸이 ‘읽지않음’인 사람을 찾으세요.',a:[['교사 B'],['교사 C'],['교사 D',1]]},done:()=>told('read')},
+   {target:()=>main.querySelector('.m-check')?W('m-more','t1'):W('m-box','check'),text:'3월 학년 회의 자료 앞의 ‘3명 중 2명 읽음’을 눌러 펼칩니다.',done:()=>!!ml().saw.mt1},
+   {target:()=>!main.querySelector('.m-check')?W('m-box','check'):main.querySelector('.m-subs')?'.m-subs':W('m-more','t1'),text:'아직 읽지 않은 사람은 누구인가요?',ask:{id:'read',no:'시간 대신 ‘읽지않음’이라고 적힌 사람을 찾으세요.',a:[['교사 B'],['교사 C'],['교사 D',1]]},done:()=>told('read')},
    {target:()=>main.querySelector('.m-check')?W('m-off','t2:m2'):W('m-box','check'),text:'교육정보부로 갈 점검표를 교무부에 보냈습니다. 그 메일의 발송취소를 누릅니다.',why:'보낸 지 24시간이 지났고 상대가 읽었다면 취소할 수 없습니다.',done:()=>ml().ask==='t2:m2'||cancelled('t2:m2')},
-   {target:W('m-off-ok'),keep:'.m-ask .q',text:'메일 제목을 확인하고 확인을 누릅니다.',done:()=>cancelled('t2:m2')}]},
+   {target:W('m-off-ok'),keep:'.m-ask p',text:'확인을 누릅니다.',why:'이 창에는 메일 제목이 나오지 않습니다. 발송취소를 누르기 전에 제목과 받는 사람을 봐야 합니다.',done:()=>cancelled('t2:m2')}]},
  bookOrg:{role:'교사',app:'book',ready:'org',title:'조직도에서 구성원을 찾아 메일 보내기',desc:'이름이 기억나지 않을 때 부서에서 사람을 찾습니다.',end:'교육정보부의 부장교사를 찾아 메일쓰기를 열었습니다.',wrong:()=>'',
   tip:()=>mw()&&chat.view==='mail'&&!mw().to.includes('m3')?'교사 C가 받는사람에 없습니다. 주소록으로 돌아가 교사 C를 선택하세요.':'',
   steps:[

@@ -30,6 +30,8 @@ says('mailReply','다른 메일에 답장',[c('m-open','r3'),c('m-re','답장'),
 says('mailFile','초안을 첨부',[...S.mailFile.slice(0,6),c('win-at','회의안_초안.pdf'),c('win-ok')],'초안을 첨부했습니다');
 says('mailFile','첨부 없이 보냄',[...S.mailFile.slice(0,4),c('m-send')],'파일을 첨부하지 않고');
 says('mailCheck','다른 메일을 취소',[c('m-box','check'),c('m-more','t1'),c('m-off','t1:m4'),c('m-off-ok')],'취소하면 안 되는 메일');
+says('mailCheck','여러 명에게 보낸 메일을 한꺼번에 취소',[c('m-box','check'),c('m-off','t1:*'),c('m-off-ok')],'취소하면 안 되는 메일');
+X('mailFile','모두 삭제로 첨부 빼기',async p=>{await run(p,'mailFile',8);await p.click(w('m-unf','all'));return [[await p.locator('.m-atl').count(),await prog(p)],[0,5]]});
 says('mailRead','없는 말로 검색',[...S.mailRead.slice(0,3),find('급식')],'찾는 메일이 없습니다');
 says('bookFind','교무부 교사 B',[find('교사 B'),ans(1),c('k-open','m2')],'교무부 교사 B입니다');
 says('bookFind','다른 사람과 대화',[find('교사'),ans(1),c('k-open','m4'),c('k-go','message')],'다른 사람과의 대화방');
@@ -38,7 +40,7 @@ X('mailFile','임시저장 뒤 이어 쓰기',async p=>{await run(p,'mailFile',4
 X('mailReply','삭제하면 휴지통으로',async p=>{await begin(p,'mailReply');await p.click(w('m-tick','r3'));await p.click(w('m-del','삭제'));const n=await p.locator(w('m-open','r3')).count();await p.click(w('m-box','bin'));return [[n,await p.locator(w('m-open','r3')).count()],[0,1]]});
 X('mailReply','외부로 답장하면 안내, 위아래 메일, 목록',async p=>{await begin(p,'mailReply');await p.click(w('m-open','r4'));await p.click(w('m-re','답장'));const a=(await p.innerText('.m-ex')).includes('1/500');await p.click(w('m-quit'));await p.click(w('m-step','1'));const b=await p.innerText('.m-view h1');await p.click(w('m-back'));return [[a,b.includes('축제'),await p.locator('.m-view').count(),await p.locator('.m-ex').count()],[true,true,0,0]]});
 X('mailFile','Escape로 파일첨부 목록 닫기',async p=>{await run(p,'mailFile',5);await p.keyboard.press('Escape');return [[await p.locator('.m-atm').count(),await p.locator('.m-write').count(),await prog(p)],[0,1,5]]});
-X('mailCheck','외부 메일은 취소 단추가 없다',async p=>{await run(p,'mailCheck',2);return [[await p.locator(w('m-off','t3:x1')).count(),(await p.innerText('.m-check')).includes('취소 불가')],[0,true]]});
+X('mailCheck','외부 메일과 이미 읽은 지난 메일은 취소 단추가 없다',async p=>{await run(p,'mailCheck',2);return [[await p.locator(w('m-off','t3:x1')).count(),await p.locator(w('m-off','t4:m6')).count(),await p.locator(w('m-off','t2:m2')).count()],[0,0,1]]});
 X('mailTo','HTML 입력',async p=>{await run(p,'mailTo',1);const h='<img src=x onerror=alert(1)>';await p.fill('#m_title',h);await p.fill('#m_body',h);await p.fill('#m_to',h);await p.click(w('m-keep'));return [await p.locator('.works img').count(),0]});
 X('mailCheck','Escape로 확인 창 닫기',async p=>{await run(p,'mailCheck',5);await p.keyboard.press('Escape');return [[await p.locator('.w-dim').count(),await prog(p)],[0,5]]});
 const q=jobs.filter(j=>!only||j[0]===only).map(j=>j[1]);await Promise.all([...Array(6)].map(async()=>{while(q.length)await q.shift()()}));
