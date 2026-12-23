@@ -5,6 +5,7 @@ const P=p=>`[data-parent="${p}"]`,G=g=>`[data-go="${g}"]`,T=t=>`[data-tab="${t}"
 const top='#overlay .a-ask:last-child ',mem=[P('members'),G('member')],org=[P('members'),G('org')],grp=[P('members'),G('group')],bd=[P('services'),G('board')],cal=[P('services'),G('calendar')],pop=(k,i)=>[A('more',k),A('pop-pick',i)];
 const se=(p,g,t)=>[P(p),G('s:'+g),...(t?[T(t)]:[])];
 const li=(p,g,...r)=>[P(p),G('l:'+g),...r],mk=[A('l-role-add'),['#lrN','연습 권한'],A('form-ok')],pg=[A('l-pol-add'),['#lgN','대외비 취급자'],A('form-ok')],up=T('관리자');
+const ts=(g,...r)=>[P('stats'),G('t:'+g),...r];
 const F={
 '구성원 추가':[[...mem,A('member-add'),['#maA','김'],['#maB','연습'],['#maId','newone'],['#maKey','newone'],A('ma-org'),'[name=ppick][value="교무부"]',A('pp-ok'),A('ma-save')],d=>d.members.some(m=>m.name==='김 연습'&&m.orgs[0]==='교무부')&&d.members.length===13],
 '빈 칸이면 추가되지 않음':[[...mem,A('member-add'),A('ma-save')],async(d,p)=>d.members.length===12&&/이름을/.test(await p.textContent('#maB-error'))],
@@ -110,6 +111,17 @@ const F={
 '유료 앱은 추가할 수 없음':[li('apps','apps',A('sub','app|pay')),async(d,p)=>await p.locator(A('l-app-add')).isDisabled()],
 '첫 화면에서 관리자 권한 열기':[[A('jump','home'),A('jump','l:admin')],async(d,p)=>/관리자 권한/.test(await p.textContent('#main h1'))],
 '메뉴 검색으로 기기 현황 열기':[[['#menuQ','기기 현황'],'#menuHits button'],async(d,p)=>/기기 현황/.test(await p.textContent('#main h1'))],
+'통계 기간 7일':[ts('form',A('ts-per','form|7일')),async(d,p)=>await p.locator('.ts-box circle').count()===7&&/2026\. 12\. 16/.test(await p.textContent(A('ts-cal','form|0')))],
+'통계 기간 1년':[ts('cal',A('ts-per','plan|1년')),async(d,p)=>/2025\. 12\. 23/.test(await p.textContent(A('ts-cal','plan|0')))&&await p.locator('.ts-box circle').count()===0],
+'통계 날짜 골라 조회':[ts('form',A('ts-cal','form|0'),A('ts-day','2026.11.25'),A('ts-go')),async(d,p)=>await p.locator('.ts-box circle').count()===28&&await p.locator('.ts-per .on').count()===0],
+'통계 조회 전에는 안 바뀜':[ts('form',A('ts-cal','form|0'),A('ts-day','2026.11.25')),async(d,p)=>await p.locator('.ts-box circle').count()===30],
+'통계 거꾸로 된 기간':[ts('form',A('ts-cal','form|1'),A('ts-mon','-1'),A('ts-day','2026.11.10'),A('ts-go')),async(d,p)=>/빠릅니다/.test(await p.textContent('#toast'))&&await p.locator('.ts-box circle').count()===30],
+'통계 달력 Escape':[ts('form',A('ts-cal','form|0'),async p=>p.keyboard.press('Escape')),async(d,p)=>await p.locator('.ts-cal').count()===0&&await p.evaluate(()=>document.activeElement.dataset.value)==='form|0'],
+'통계 전체 선 끄기':[ts('mail','[data-tall=out]'),async(d,p)=>await p.locator('[data-chart=out] .ts-leg li').count()===2&&await p.locator('[data-chart=get] .ts-leg li').count()===3],
+'통계 날짜별 값':[ts('mail',async p=>{await p.focus('[data-chart=out] svg');await p.keyboard.press('ArrowLeft')}),async(d,p)=>{const t=await p.textContent('[data-chart=out] .ts-tip'),n=await p.locator('[data-chart=out] .ts-tip p b').allTextContents();return /2026-12-22/.test(t)&&+n[0]+ +n[1]===+n[2]}],
+'통계는 구성원 수를 따름':[[...mem,'[data-member="student1"]',A('member-del'),A('sure-yes'),P('stats'),G('t:account')],async(d,p)=>/^학생7/.test(await p.locator('.ts-num').first().textContent())],
+'통계에서 드라이브로':[ts('storage',A('jump','t:drive')),async(d,p)=>/드라이브/.test(await p.textContent('#main h1'))],
+'메뉴 검색으로 개인 폴더 현황':[[['#menuQ','개인 폴더 현황'],'#menuHits button'],async(d,p)=>await p.locator('.ts-own tbody tr').count()===12],
 '설정도 초기화됨':[[...se('partner','partner'),'[data-set=paA][value="허용"]',A('set-save'),'.training '+A('reset'),A('reset-yes')],d=>d.settings['s:partner'].paA==='허용하지 않음']
 };
 (async()=>{const b=await chromium.launch({channel:'chrome'}),q=Object.entries(F);let bad=0;await Promise.all(Array.from({length:6},async()=>{let j;while(j=q.shift()){const [n,[st,ok]]=j,p=await b.newPage({viewport:{width:1366,height:768},locale:'ko-KR'}),errs=[];p.setDefaultTimeout(4000);p.setDefaultNavigationTimeout(30000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/app.js',r=>r.fulfill({contentType:'text/javascript',body:APP}));let r='';try{await p.goto(U+'#org');await p.click('[data-trail=stop]');for(const s of st){if(typeof s==='function')await s(p);else if(Array.isArray(s))await p.fill(s[0],s[1]);else{const l=p.locator(top+s);await (await l.count()?l:p.locator(s)).first().click()}}if(!await ok(await p.evaluate(()=>__db()),p))r='결과가 다름'}catch(e){r=e.message.split('\n').slice(0,2).join(' ')+(errs[0]||'')}if(errs.length)r+=' JS '+errs[0];if(r)bad++;console.log(r?'FAIL':'PASS',n,r);await p.close()}}));await b.close();console.log('전체',Object.keys(F).length,'문제',bad)})();
