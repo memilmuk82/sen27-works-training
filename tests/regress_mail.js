@@ -9,7 +9,7 @@ svcFind:[c('grid'),app('메일'),c('grid'),app('메시지'),async p=>{await p.cl
 mailRead:[c('grid'),app('메일'),c('m-box','in'),find('활동지'),c('m-open','r1'),ans(1)],
 mailTo:[c('m-new'),to('to','교사 B','m1'),to('cc','교사 C','m3'),c('m-bcc'),to('bcc','교사 D','m4'),ty(['#m_title','[연습] 수업 자료 검토 부탁']),c('m-send')],
 mailReply:[c('m-open','r1'),c('m-re','답장'),body('오늘 안에 확인하겠습니다.'),c('m-re','전체답장'),ans(2),body('협의회에서 함께 보겠습니다.'),c('m-re','전달'),to('to','교사 D','m4'),c('m-send'),c('m-box','sent'),c('m-open','t1'),c('m-re','다시보내기')],
-mailFile:[c('m-new'),to('to','교사 C','m3'),ty(['#m_title','[연습] 3월 학년 회의 자료']),ty(['#m_body','회의 전까지 2쪽을 읽어 주세요.']),c('m-pc'),c('win-at','회의안_최종.pdf'),c('win-ok'),c('m-send')],
+mailFile:[c('m-new'),to('to','교사 C','m3'),ty(['#m_title','[연습] 3월 학년 회의 자료']),ty(['#m_body','회의 전까지 2쪽을 읽어 주세요.']),c('m-at'),c('m-pc'),c('win-at','회의안_최종.pdf'),c('win-ok'),c('m-send')],
 mailCheck:[c('m-box','sent'),c('m-box','check'),c('m-more','t1'),ans(2),c('m-off','t2:m2'),c('m-off-ok')],
 bookOrg:[c('grid'),app('주소록'),c('k-org','교육정보부'),ans(0),c('k-tick','m3'),c('k-mail')],
 bookFind:[find('교사 B'),ans(1),c('k-open','m1'),c('k-go','message')]};
@@ -27,15 +27,17 @@ says('mailTo','감출 사람을 참조로 보냄',[c('m-new'),to('to','교사 B'
 says('mailTo','동명이인을 고름',[c('m-new'),to('to','교사 B','m2')],'교사 B(교무부)');
 says('mailReply','답장 대신 전체답장',[c('m-open','r1'),c('m-re','전체답장'),body('확인하겠습니다.')],'다른 받는 사람도 모두');
 says('mailReply','다른 메일에 답장',[c('m-open','r3'),c('m-re','답장'),body('확인하겠습니다.')],'다른 메일을 보냈습니다');
-says('mailFile','초안을 첨부',[...S.mailFile.slice(0,5),c('win-at','회의안_초안.pdf'),c('win-ok')],'초안을 첨부했습니다');
+says('mailFile','초안을 첨부',[...S.mailFile.slice(0,6),c('win-at','회의안_초안.pdf'),c('win-ok')],'초안을 첨부했습니다');
 says('mailFile','첨부 없이 보냄',[...S.mailFile.slice(0,4),c('m-send')],'파일을 첨부하지 않고');
 says('mailCheck','다른 메일을 취소',[c('m-box','check'),c('m-more','t1'),c('m-off','t1:m4'),c('m-off-ok')],'취소하면 안 되는 메일');
 says('mailRead','없는 말로 검색',[...S.mailRead.slice(0,3),find('급식')],'찾는 메일이 없습니다');
 says('bookFind','교무부 교사 B',[find('교사 B'),ans(1),c('k-open','m2')],'교무부 교사 B입니다');
 says('bookFind','다른 사람과 대화',[find('교사'),ans(1),c('k-open','m4'),c('k-go','message')],'다른 사람과의 대화방');
 X('mailTo','받는사람 없이 보내기 거절',async p=>{await run(p,'mailTo',1);await p.click(w('m-send'));return [[(await toast(p)).includes('받는사람'),await p.locator('.m-write').count()],[true,1]]});
-X('mailFile','임시저장 뒤 이어 쓰기',async p=>{await run(p,'mailFile',4);await p.click(w('m-keep'));await p.click('.m-tt');return [[await p.inputValue('#m_title'),await prog(p)],['[연습] 3월 학년 회의 자료',5]]});
+X('mailFile','임시저장 뒤 이어 쓰기',async p=>{await run(p,'mailFile',4);await p.click(w('m-keep'));await p.locator('.m-tt').first().click();return [[await p.inputValue('#m_title'),await prog(p)],['[연습] 3월 학년 회의 자료',5]]});
 X('mailReply','삭제하면 휴지통으로',async p=>{await begin(p,'mailReply');await p.click(w('m-tick','r3'));await p.click(w('m-del','삭제'));const n=await p.locator(w('m-open','r3')).count();await p.click(w('m-box','bin'));return [[n,await p.locator(w('m-open','r3')).count()],[0,1]]});
+X('mailReply','외부로 답장하면 안내, 위아래 메일, 목록',async p=>{await begin(p,'mailReply');await p.click(w('m-open','r4'));await p.click(w('m-re','답장'));const a=(await p.innerText('.m-ex')).includes('1/500');await p.click(w('m-quit'));await p.click(w('m-step','1'));const b=await p.innerText('.m-view h1');await p.click(w('m-back'));return [[a,b.includes('축제'),await p.locator('.m-view').count(),await p.locator('.m-ex').count()],[true,true,0,0]]});
+X('mailFile','Escape로 파일첨부 목록 닫기',async p=>{await run(p,'mailFile',5);await p.keyboard.press('Escape');return [[await p.locator('.m-atm').count(),await p.locator('.m-write').count(),await prog(p)],[0,1,5]]});
 X('mailCheck','외부 메일은 취소 단추가 없다',async p=>{await run(p,'mailCheck',2);return [[await p.locator(w('m-off','t3:x1')).count(),(await p.innerText('.m-check')).includes('취소 불가')],[0,true]]});
 X('mailTo','HTML 입력',async p=>{await run(p,'mailTo',1);const h='<img src=x onerror=alert(1)>';await p.fill('#m_title',h);await p.fill('#m_body',h);await p.fill('#m_to',h);await p.click(w('m-keep'));return [await p.locator('.works img').count(),0]});
 X('mailCheck','Escape로 확인 창 닫기',async p=>{await run(p,'mailCheck',5);await p.keyboard.press('Escape');return [[await p.locator('.w-dim').count(),await prog(p)],[0,5]]});
