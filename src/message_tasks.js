@@ -1,6 +1,7 @@
 /* 메시지 과제: 각 단계의 done()이 화면 상태를 보고, 끝나지 않은 첫 단계를 안내한다. */
 const W=(w,v)=>'[data-w="'+w+'"]'+(v?'[data-v="'+v+'"]':'');
-const sentTo=(id,quoted)=>chat.msgs[id].some(m=>m.me&&(!quoted||m.q));
+const sentTo=(id,quoted)=>chat.msgs[id].some(m=>m.me&&!m.gone&&(!quoted||m.q&&!m.own));
+const quoting=()=>chat.quote!==null&&!chat.msgs[chat.room]?.[chat.quote]?.me,menuOf=()=>!!chat.menu&&!chat.menu.me;
 const answered=()=>sentTo('direct',true);
 const touch=matchMedia('(pointer:coarse)').matches;
 Object.assign(tasks,{
@@ -19,7 +20,7 @@ Object.assign(tasks,{
    {target:'.w-search',text:'검색창에 3학년 1반을 쓰고 Enter를 누릅니다.',done:()=>chat.found||!!chat.results?.includes('class')},
    {target:()=>main.querySelector(W('result','class'))?W('result','class'):W('res-tab','0'),text:'검색 결과에서 3학년 1반을 누릅니다.',done:()=>chat.found},
    {target:W('room','direct'),text:'왼쪽 목록에서 교사 A의 1:1 방을 누릅니다.',why:'나에게만 온 안내는 학급방이 아니라 여기에 있습니다.',done:()=>answered()||chat.room==='direct'&&!chat.results},
-   {target:'.w-msg:not(.me) .w-bub',text:touch?'선생님의 안내 말풍선을 길게 누릅니다.':'선생님의 안내 말풍선을 마우스 오른쪽 버튼으로 누릅니다.',done:()=>answered()||!!chat.menu||chat.quote!==null},
-   {target:W('reply'),text:'메뉴에서 답장을 누릅니다.',why:'어느 안내에 대한 답인지 선생님이 바로 알 수 있습니다.',done:()=>answered()||chat.quote!==null},
+   {target:'.w-msg:not(.me) .w-bub',text:touch?'선생님의 안내 말풍선을 길게 누릅니다.':'선생님의 안내 말풍선을 마우스 오른쪽 버튼으로 누릅니다.',done:()=>answered()||menuOf()||quoting()},
+   {target:()=>menuOf()?W('reply'):'.w-msg:not(.me) .w-bub',text:'메뉴에서 답장을 누릅니다.',why:'어느 안내에 대한 답인지 선생님이 바로 알 수 있습니다.',done:()=>answered()||quoting()},
    {target:'.w-compose',text:'답장을 쓰고 Enter를 누릅니다.',why:'예: '+ANSWER,done:answered}]}
 });

@@ -7,7 +7,8 @@ wait $A $B $C
 node tests/regress_plan.js $U > tests/r5_plan/run.txt & D=$!
 node tests/regress_cancel.js $U > tests/r5_cancel/run.txt & E=$!
 node tests/regress_files.js $U > tests/r5_files/run.txt & G=$!
-wait $D $E $G; kill $S
-for f in r5_board.txt r5_messages/run.txt r5_plan/run.txt r5_files/run.txt; do echo "== $f PASS $(grep -c '"status":"PASS"' tests/$f)"; grep -v '"status":"PASS"' tests/$f; done
+wait $D $E $G
+node tests/regress_deep.js $U > tests/r6_deep/run.txt; kill $S
+for f in r5_board.txt r5_messages/run.txt r5_plan/run.txt r5_files/run.txt r6_deep/run.txt; do echo "== $f PASS $(grep -c '"status":"PASS"' tests/$f)"; grep -v '"status":"PASS"' tests/$f; done
 echo "== r5_regression PASS $(grep -c PASS tests/r5_regression_b/run.txt)"; grep -hE 'FAIL|ERR|CHECK' tests/r5_regression_b/run.txt
 echo "== cancel"; grep -iE 'fail|문제|닫히지|err' tests/r5_cancel/run.txt; wc -l < tests/r5_cancel/run.txt
