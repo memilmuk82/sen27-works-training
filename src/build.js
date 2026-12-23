@@ -3,8 +3,8 @@ const fs=require('fs'),p=require('path');const rd=f=>fs.readFileSync(p.join(__di
 let s=rd('admin_only/app.js');
 const rep=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw Error(n+' matches: '+a.slice(0,70));s=s.replace(a,()=>b)};
 const line=(start,b)=>{const L=s.split('\n'),i=L.filter(x=>x.startsWith(start));if(i.length!==1)throw Error(i.length+' lines: '+start);L[L.indexOf(i[0])]=b;s=L.join('\n')};
-rep('/* Guided practice: wait for meaningful UI actions',rd('board.js')+rd('messages.js')+rd('files.js')+rd('calendar.js')+rd('todo.js')+rd('survey.js')+rd('home.js')+rd('deep.js')+rd('mail.js')+rd('note.js')+rd('drive.js')+"chat=newChat('교사');\n/* Guided practice: wait for meaningful UI actions");
-rep('let trail=null,typing=0;',rd('message_tasks.js')+rd('board_tasks.js')+rd('plan_tasks.js')+rd('survey_tasks.js')+rd('files_tasks.js')+rd('deep_tasks.js')+rd('mail_tasks.js')+rd('note_tasks.js')+rd('drive_tasks.js')+rd('manual.js')+'let trail=null,typing=0;');
+rep('/* Guided practice: wait for meaningful UI actions',rd('board.js')+rd('messages.js')+rd('files.js')+rd('calendar.js')+rd('todo.js')+rd('survey.js')+rd('home.js')+rd('deep.js')+rd('mail.js')+rd('note.js')+rd('drive.js')+rd('proj.js')+"chat=newChat('교사');\n/* Guided practice: wait for meaningful UI actions");
+rep('let trail=null,typing=0;',rd('message_tasks.js')+rd('board_tasks.js')+rd('plan_tasks.js')+rd('survey_tasks.js')+rd('files_tasks.js')+rd('deep_tasks.js')+rd('mail_tasks.js')+rd('note_tasks.js')+rd('drive_tasks.js')+rd('proj_tasks.js')+rd('manual.js')+'let trail=null,typing=0;');
 rep("function render(){\n","function render(){\n if(page==='portal')document.querySelector('.training .m-link')?.remove();\n if(page==='works'){renderWorks();return}\n");
 rep("case 'reset-yes':db=initial();close();choosePage('org');","case 'reset-yes':close();if(page==='works'){chat=newChat(chat.who,chat.app,chat.ready);render();notify('실습을 초기화했습니다.');break}db=initial();choosePage('org');");
 rep('이번 실습에서 변경한 가상 조직, 그룹, 권한, 게시판 및 설비를 모두 초기 상태로 되돌릴까요?','이번 실습에서 바꾼 가상 데이터와 메시지를 모두 처음 상태로 되돌릴까요?');
@@ -55,7 +55,7 @@ rep("window.addEventListener('resize',arrange);","window.addEventListener('resiz
 const a=s.indexOf(" const list=main.querySelector('.unit-list');"),z=s.indexOf(" const intro=main.querySelector('.intro');");if(a<0||z<a)throw Error('portal');
 s=s.slice(0,a)+` const box=who=>Object.entries(tasks).filter(([,t])=>(t.role||'관리자')===who).map(([k,t])=>'<div class="task-box"><button class="guided-task" data-trail-start="'+k+'"><b>'+html(t.title)+'</b><span>'+html(t.desc)+'</span><small>'+t.steps.length+'단계 · 초기 상태로 시작</small></button>'+manualTag(k,'task-manual')+'</div>').join('');
  main.querySelector('h2').remove();main.querySelector('.unit-list').remove();
- const about={관리자:'조직·그룹·서비스 권한·게시판·설비 설정',교사:'메시지·노트·메일·게시판·캘린더·할 일·설문·드라이브로 안내하고 요청하기',학생:'안내에 답장하고, 일정·할 일·설문에 응답하기'};
+ const about={관리자:'조직·그룹·서비스 권한·게시판·설비 설정',교사:'메시지·노트·메일·게시판·캘린더·할 일·설문·드라이브·프로젝트로 안내하고 요청하기',학생:'안내에 답장하고, 일정·할 일·설문에 응답하기'};
  main.querySelectorAll('.role-card').forEach(c=>{const who=c.querySelector('b').textContent;c.disabled=false;c.removeAttribute('data-go');c.dataset.role=who;c.querySelector('p').textContent=about[who]});
  main.insertAdjacentHTML('beforeend',['교사','학생','관리자'].map(who=>'<h2 class="t-role" id="tasks-'+who+'" tabindex="-1">'+who+' 따라하기</h2><div class="unit-list">'+box(who)+'</div>').join(''));
 `+s.slice(z);
@@ -64,7 +64,7 @@ line("document.addEventListener('click',e=>{if(e.target.closest('[data-action=ad
 rep("page='portal';render();\n})();","page='portal';render();\nconst fromLink=()=>{const k=location.hash.slice(1);if(Object.hasOwn(tasks,k))start(k)};\nconst dropLink=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};\ndocument.addEventListener('click',e=>{const t=e.target.closest('[data-trail-start],[data-action=portal]');if(t&&t.dataset.trailStart!==location.hash.slice(1))dropLink()},true);\naddEventListener('hashchange',fromLink);fromLink();\n})();");
 const face=url=>[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]].map(([n,w])=>'@font-face{font-family:"SEN27 UI";font-weight:'+w+';font-display:swap;src:url('+url(n)+') format("woff2")}').join('\n')+'\n';
 fs.mkdirSync(p.join(__dirname,'../dist/font'),{recursive:true});for(const f of fs.readdirSync(p.join(__dirname,'font')))fs.copyFileSync(p.join(__dirname,'font',f),p.join(__dirname,'../dist/font',f));
-const css=rd('admin_only/style.css')+rd('messages.css')+rd('board.css')+rd('plan.css')+rd('survey.css')+rd('views.css')+rd('deep.css')+rd('mail.css')+rd('note.css')+rd('drive.css')+rd('admin_info.css')+rd('admin_more.css')+rd('admin_settings.css')+rd('admin_lists.css')+rd('admin_stats.css')+rd('admin_real.css');out('app.js',s);out('style.css',face(n=>'font/ui-'+n+'.woff2')+css);
+const css=rd('admin_only/style.css')+rd('messages.css')+rd('board.css')+rd('plan.css')+rd('survey.css')+rd('views.css')+rd('deep.css')+rd('mail.css')+rd('note.css')+rd('drive.css')+rd('proj.css')+rd('admin_info.css')+rd('admin_more.css')+rd('admin_settings.css')+rd('admin_lists.css')+rd('admin_stats.css')+rd('admin_real.css');out('app.js',s);out('style.css',face(n=>'font/ui-'+n+'.woff2')+css);
 const page=(rd('admin_only/index.html').replace('관리자 실습 R4','R5').replace('SEN스쿨 관리자 교육용','SEN스쿨 교육용'));out('index.html',page);
 /* 내려받아 바로 여는 확인용 한 파일 */
 if(s.includes('</script'))throw Error('script tag');
