@@ -1,66 +1,66 @@
 {"key":"perm","w":1920,"steps":7,"status":"PASS","note":[]}
 {"key":"perm","w":1366,"steps":7,"status":"PASS","note":[]}
-{"key":"booking","w":1920,"steps":8,"status":"PASS","note":[]}
 {"key":"booking","w":1366,"steps":8,"status":"PASS","note":[]}
-{"key":"leader","w":1920,"steps":9,"status":"PASS","note":[]}
+{"key":"booking","w":1920,"steps":8,"status":"PASS","note":[]}
 {"key":"leader","w":1366,"steps":9,"status":"PASS","note":[]}
+{"key":"leader","w":1920,"steps":9,"status":"PASS","note":[]}
 {"key":"calendar","w":1920,"steps":7,"status":"PASS","note":[]}
 {"key":"console/external","w":1920,"status":"PASS","note":[]}
+{"key":"group","w":1366,"steps":9,"status":"PASS","note":[]}
+{"key":"category","w":1366,"steps":9,"status":"PASS","note":[]}
 {"key":"calendar","w":1366,"steps":7,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
-{"key":"group","w":1366,"steps":9,"status":"PASS","note":[]}
-{"key":"group","w":1920,"steps":9,"status":"PASS","note":[]}
-{"key":"category","w":1366,"steps":9,"status":"PASS","note":[]}
 {"key":"category","w":1920,"steps":9,"status":"PASS","note":[]}
-{"key":"limit","w":1366,"steps":11,"status":"PASS","note":[]}
 {"key":"limit","w":1920,"steps":11,"status":"PASS","note":[]}
-{"key":"lookup","w":1366,"steps":7,"status":"PASS","note":[]}
-{"key":"console/external","w":1366,"status":"PASS","note":[]}
+{"key":"group","w":1920,"steps":9,"status":"PASS","note":[]}
+{"key":"limit","w":1366,"steps":11,"status":"PASS","note":[]}
 {"key":"lookup","w":1920,"steps":7,"status":"PASS","note":[]}
 {"key":"console/external","w":1920,"status":"PASS","note":[]}
+{"key":"lookup","w":1366,"steps":7,"status":"PASS","note":[]}
+{"key":"console/external","w":1366,"status":"PASS","note":[]}
 {"key":"org","w":1366,"steps":6,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
 {"key":"org","w":1920,"steps":6,"status":"PASS","note":[]}
-{"key":"console/external","w":1920,"status":"PASS","note":[]}
-{"key":"groupInfo","w":1920,"steps":9,"status":"PASS","note":[]}
 {"key":"console/external","w":1920,"status":"PASS","note":[]}
 {"key":"groupInfo","w":1366,"steps":9,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
 {"key":"member","w":1366,"steps":8,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
+{"key":"groupInfo","w":1920,"steps":9,"status":"PASS","note":[]}
+{"key":"console/external","w":1920,"status":"PASS","note":[]}
+{"key":"calFind","w":1920,"steps":8,"status":"PASS","note":[]}
+{"key":"console/external","w":1920,"status":"PASS","note":[]}
 {"key":"member","w":1920,"steps":8,"status":"PASS","note":[]}
 {"key":"console/external","w":1920,"status":"PASS","note":[]}
 {"key":"calFind","w":1366,"steps":8,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
-{"key":"calFind","w":1920,"steps":8,"status":"PASS","note":[]}
-{"key":"console/external","w":1920,"status":"PASS","note":[]}
 {"key":"board","w":1366,"steps":10,"status":"PASS","note":[]}
 {"key":"console/external","w":1366,"status":"PASS","note":[]}
 {"key":"board","w":1920,"steps":10,"status":"PASS","note":[]}
 {"key":"console/external","w":1920,"status":"PASS","note":[]}
 {"key":"X roles","result":["관리자:활성","교사:활성","학생:활성"]}
-{"key":"X perm: extra service also switched off","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n메일 PC웹 외에 게시판 모바일앱 권"}}
+{"key":"X viewport 1024x600","result":{"hscroll":false,"mark":true,"missing":false}}
 {"key":"X viewport 375x812","result":{"hscroll":false,"mark":true,"missing":false}}
 {"key":"X viewport 768x1024","result":{"hscroll":false,"mark":true,"missing":false}}
-{"key":"X viewport 1024x600","result":{"hscroll":false,"mark":true,"missing":false}}
-{"key":"X member: original org row deleted","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n교사 A의 소속이 교무부, AI컴퓨터"}}
 {"key":"X org: wrong menu click","result":{"panel":2,"text":"따라하기 2 / 6\n전체 순서\n다시 시작\n✕\n\n지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.\n\n펼쳐진 목록에서 조직을 클릭하세요."}}
 {"key":"X org: one character passes name step","result":{"panel":4}}
-{"key":"X board: scope reverted to 전체 공개 before save","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n공유 범위가 전체 공개로 저장되었습니","row":"\t\n교무 협의\n\t0\t게시판\t"}}
 {"key":"X org: empty name","result":{"err":"조직명을 입력해주세요.","panel":4}}
 {"key":"X org: duplicate name","result":{"err":"이미 사용 중인 이름입니다.","panel":4}}
 {"key":"X org: cancel dialog mid-way","result":{"panel":3,"missing":false,"afterReopen":[4,false]}}
-{"key":"X calendar: capacity cleared before save","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n수용 인원이 0명으로 저장되었습니다.","row":"\t\n3층 회의실\n0 명\n\t사용\t예약 관리"}}
-{"key":"X N org: leave page mid-way","result":[2,"DONE"]}
 {"key":"X member: bulk 조직 변경 still works","result":{"row":"\t\n교사 B\n교무부, AI컴퓨터과\n\t\t사용중\t"}}
+{"key":"X calendar: capacity cleared before save","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n수용 인원이 0명으로 저장되었습니다.","row":"\t\n3층 회의실\n0 명\n\t사용\t예약 관리"}}
 {"key":"X member: saved without picking org","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n교사 A의 소속이 교무부, AI컴퓨터"}}
 {"key":"X N org: fix duplicate then finish","result":[4,6,"DONE"]}
 {"key":"X reset restores","result":{"still":false}}
+{"key":"X N org: leave page mid-way","result":[2,"DONE"]}
 {"key":"X N org: cancel, reopen, finish","result":["따라하기 3 / 6\n전체 순서\n다시 시작\n✕\n\n앞 단계가 바뀌어 3단계로 돌아왔습니다.\n\n오른쪽 위 조직 추가를 클릭하세요.","DONE"]}
+{"key":"X perm: extra service also switched off","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n메일 PC웹 외에 게시판 모바일앱 권"}}
 {"key":"X N perm: wrong role then back","result":["따라하기 3 / 7\n전체 순서\n다시 시작\n✕\n\n지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.\n\n왼쪽 목록에서 학생을 클릭하세요.","perm-detail","DONE"]}
 {"key":"X category: master removed before save","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n카테고리 마스터가 지정되지 않았습니다"}}
-{"key":"X modal focus trap / Esc","result":{"trapped":true,"closed":true,"focusBack":"org-add"}}
+{"key":"X member: original org row deleted","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n교사 A의 소속이 교무부, AI컴퓨터"}}
 {"key":"X N member: wrong person then back, finish","result":["이전으로 돌아가기를 누르면 구성원 목록이 다시 나옵니다.","member-back","DONE"]}
-{"key":"X N org: full keyboard typing passes","result":{"mid":4,"after":5}}
-{"key":"X N board: wrong menu item then close","result":["따라하기 4 / 10\n전체 순서\n다시 시작\n✕\n\n추가 메뉴를 펼치세요.\n\n열린 창을 닫으면 이어서 할 수 있습니다.","DONE"]}
+{"key":"X modal focus trap / Esc","result":{"trapped":true,"closed":true,"focusBack":"org-add"}}
+{"key":"X board: scope reverted to 전체 공개 before save","result":{"panel":"저장했지만 과제와 결과가 다릅니다\n\n공유 범위가 전체 공개로 저장되었습니","row":"\t\n교무 협의\n\t0\t게시판\t"}}
 {"key":"X N restart after fail","result":["저장했지만 과제와 결과가 다릅니다\n\n수용 인원이 0명으로 저장되었습니다. 이 실습에서는 1명 이상을 입력합니다.\n\n처음부터 다시\n다른 실습 선택","DONE"]}
+{"key":"X N board: wrong menu item then close","result":["따라하기 4 / 10\n전체 순서\n다시 시작\n✕\n\n추가 메뉴를 펼치세요.\n\n열린 창을 닫으면 이어서 할 수 있습니다.","DONE"]}
+{"key":"X N org: full keyboard typing passes","result":{"mid":4,"after":5}}

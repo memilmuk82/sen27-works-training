@@ -69,7 +69,7 @@ function lsInstalled(){const l=db.l.apps.filter(a=>a.on).sort((a,b)=>b.on.locale
 /* 줄을 고르면 목록 위에 단추, 아래에 고른 이름이 나온다. */
 function lsBar(){const card=main.querySelector('.a-card');main.querySelectorAll('.r-bar,.l-pk').forEach(e=>e.remove());const h=card?.querySelector('.a-head');if(!h)return;const l=[...rowSel];h.hidden=!!l.length;if(!l.length)return;const p=page.slice(2),lab=k=>p==='device'?lsDevs().find(d=>d[0]===k)?.[1]||k:k;
  h.insertAdjacentHTML('afterend','<div class="r-bar '+(p==='talk'||p==='device'?'':'g-mark')+'">'+(p==='talk'?act('URL 재설정','l-urls'):p==='device'?act('업데이트 안내','l-up'):'')+(p==='device'?'':act('삭제','rows-del','red'))+'</div>');h.parentElement.insertAdjacentHTML('beforeend','<div class="l-pk"><b>선택 '+l.length+'</b><button data-action="l-clear" aria-label="선택 모두 해제">'+X+'</button><p>'+l.map(k=>xChip(lab(k),'l-unpick').replace('data-value="'+html(lab(k))+'"','data-value="'+html(k)+'"')).join('')+'</p></div>')}
-function lsDrop(l){const p=page.slice(2),done=t=>{rowSel.clear();render();notify(t)};if(p==='talk')sure(l.length+'명의 외부 대화 권한을 삭제하시겠습니까?','삭제',()=>{db.l.talk[tab]=db.l.talk[tab].filter(x=>!l.includes(lsName(x.id)));done('삭제되었습니다.')},'삭제하면 이 구성원은 외부 사용자와 새로 대화할 수 없습니다.');else if(p==='bot')sure('Bot '+l.length+'개를 삭제하시겠습니까?','삭제',()=>{db.l.bots=db.l.bots.filter(b=>!l.includes(b.n));done('삭제되었습니다.')},'구성원이 이 Bot을 더 이상 쓸 수 없습니다.');else{const g=db.l.pol[lsPol]||db.l.pol[0];sure(l.length+'명을 이 그룹에서 빼시겠습니까?','삭제',()=>{g.who=g.who.filter(id=>!l.includes(lsName(id)));done('삭제되었습니다.')})}}
+function lsDrop(l){const p=page.slice(2),done=t=>{rowSel.clear();render();notify(t)};if(p==='talk')sure(l.length+'명의 외부 대화 권한을 삭제하시겠습니까?','삭제',()=>{db.l.talk[tab]=db.l.talk[tab].filter(x=>!l.includes(lsName(x.id)));done('삭제되었습니다.')},'talkDel');else if(p==='bot')sure('Bot '+l.length+'개를 삭제하시겠습니까?','삭제',()=>{db.l.bots=db.l.bots.filter(b=>!l.includes(b.n));done('삭제되었습니다.')},'botDel');else{const g=db.l.pol[lsPol]||db.l.pol[0];sure(l.length+'명을 이 그룹에서 빼시겠습니까?','삭제',()=>{g.who=g.who.filter(id=>!l.includes(lsName(id)));done('삭제되었습니다.')},'polWho')}}
 const lsRole0=()=>{lsDraft=null;setOpen.clear()},lsUrlNew=ids=>{db.l.talk[tab].forEach(x=>{if(ids.includes(x.id))x.url=lsTok(x.id+tab+ ++db.l.spin)});rowSel.clear();render();notify('URL을 재설정했습니다.')};
 function lsAct(a,v){if(!a.startsWith('l-'))return false;const L=db.l;switch(a){
  case 'l-cancel':lsDraft=null;if(sub.startsWith('url'))lsDraft=null;render();return true;
@@ -79,7 +79,7 @@ function lsAct(a,v){if(!a.startsWith('l-'))return false;const L=db.l;switch(a){
  case 'l-dom-1':{const n=val('ldN').toLowerCase();if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(n))return markInvalid('ldN','도메인을 확인해 주세요. 예: practice.example'),true;if(L.doms.some(d=>d.n===n))return markInvalid('ldN','이미 추가한 도메인입니다.'),true;draft={step:2,n};lsDomWin();return true}
  case 'l-dom-2':draft.step=3;lsDomWin();return true;
  case 'l-dom-3':L.doms.push({n:draft.n,s:'사용중'});close();render();notify('추가되었습니다.');return true;
- case 'l-dom-del':sure("'"+v+"' 도메인을 삭제하시겠습니까?",'삭제',()=>{L.doms=L.doms.filter(d=>d.n!==v);delete L.urls[v];render();notify('삭제되었습니다.')},'이 도메인을 쓰는 메일 주소로는 더 이상 메일을 받을 수 없습니다.');return true;
+ case 'l-dom-del':sure("'"+v+"' 도메인을 삭제하시겠습니까?",'삭제',()=>{L.doms=L.doms.filter(d=>d.n!==v);delete L.urls[v];render();notify('삭제되었습니다.')},'domDel');return true;
  /* 상태 */
  case 'l-st-edit':lsDraft={on:L.stOn,sts:structuredClone(L.sts)};render();return true;
  case 'l-st-add':lsDraft.sts.push({n:'',k:'green',id:'n'+Date.now(),on:true});render();[...main.querySelectorAll('[data-lst]')].at(-1).focus();return true;
@@ -88,41 +88,41 @@ function lsAct(a,v){if(!a.startsWith('l-'))return false;const L=db.l;switch(a){
  case 'l-role':lsRole=v;lsRole0();render();main.querySelector('.s-item.on').focus({preventScroll:true});return true;
  case 'l-role-add':formWin('권한 추가','<input id="lrN" class="f-in" aria-label="권한명" placeholder="권한명을 입력해 주세요." autocomplete="off" maxlength="30"><div class="error-msg" id="lrN-error" aria-live="polite"></div>','확인',()=>{if(!need('lrN','권한명을 입력해 주세요.'))return false;const n=val('lrN');if(L.roles.some(r=>r.n===n)){markInvalid('lrN','이미 사용 중인 이름입니다.');return false}return ()=>{L.roles.push({n,menus:[],who:[]});lsRole=n;tab='권한 설정';lsDraft={menus:[]};render();notify('추가되었습니다. 이 권한으로 열 메뉴를 고르세요.')}},{guess:false});return true;
  case 'l-role-edit':lsDraft={menus:[...lsRoleNow().menus]};render();return true;
- case 'l-role-del':{const r=lsRoleNow();sure("'"+r.n+"' 권한을 삭제하시겠습니까?",'삭제',()=>{L.roles=L.roles.filter(x=>x!==r);lsRole='최고관리자';lsRole0();render();notify('삭제되었습니다.')},lsWho(r).length?'이 권한을 가진 '+lsWho(r).length+'명은 Admin에 들어갈 수 없게 됩니다.':'');return true}
+ case 'l-role-del':{const r=lsRoleNow();sure("'"+r.n+"' 권한을 삭제하시겠습니까?",'삭제',()=>{L.roles=L.roles.filter(x=>x!==r);lsRole='최고관리자';lsRole0();render();notify('삭제되었습니다.')},'roleDel');return true}
  case 'l-ad-add':{const r=lsRoleNow(),off={};L.roles.forEach(x=>{if(!x.top)lsWho(x).forEach(m=>off[m.id]='이미 '+x.n)});lsPick(ids=>{if(r.op)ids.forEach(id=>(lsMem(id).x??={}).op=true);else r.who.push(...ids);render();notify('추가되었습니다.')},off);return true}
- case 'l-ad-del':{const r=lsRoleNow();sure(lsName(v)+'의 '+r.n+' 권한을 해제하시겠습니까?','해제',()=>{if(r.op)lsMem(v).x.op=false;else r.who=r.who.filter(x=>x!==v);render();notify('해제되었습니다.')},'해제하면 이 구성원은 Admin에 들어갈 수 없습니다.');return true}
+ case 'l-ad-del':{const r=lsRoleNow();sure(lsName(v)+'의 '+r.n+' 권한을 해제하시겠습니까?','해제',()=>{if(r.op)lsMem(v).x.op=false;else r.who=r.who.filter(x=>x!==v);render();notify('해제되었습니다.')},'roleOff');return true}
  case 'l-po':overlay.querySelectorAll('.l-pick-o button').forEach(b=>b.classList.toggle('on',b.dataset.value===v));lsSift();return true;
  case 'l-pick-ok':{const ids=[...overlay.querySelectorAll('[name=lpick]:checked')].map(e=>e.value),f=lsDone;close();f(ids);return true}
  /* 외부 대화 */
  case 'l-fresh':notify('목록을 새로 고쳤습니다.');return true;
  case 'l-copy':notify('복사되었습니다. 실습에서는 실제로 복사하지 않습니다.');return true;
- case 'l-url':sure(lsName(v)+'의 URL을 재설정하시겠습니까?','재설정',()=>lsUrlNew([v]),'전에 알려 준 URL로는 더 이상 대화상대를 추가할 수 없습니다.');return true;
- case 'l-urls':{const ids=lsTalk().filter(x=>rowSel.has(lsName(x.id))).map(x=>x.id);sure(ids.length+'명의 URL을 재설정하시겠습니까?','재설정',()=>lsUrlNew(ids),'전에 알려 준 URL로는 더 이상 대화상대를 추가할 수 없습니다.');return true}
+ case 'l-url':sure(lsName(v)+'의 URL을 재설정하시겠습니까?','재설정',()=>lsUrlNew([v]),'talkUrl');return true;
+ case 'l-urls':{const ids=lsTalk().filter(x=>rowSel.has(lsName(x.id))).map(x=>x.id);sure(ids.length+'명의 URL을 재설정하시겠습니까?','재설정',()=>lsUrlNew(ids),'talkUrl');return true}
  case 'l-talk-add':{const off={};lsTalk().forEach(x=>off[x.id]='이미 추가됨');lsPick(ids=>{L.talk[tab].push(...ids.map(id=>({id,url:lsTok(id+tab+ ++L.spin)})));render();notify('추가되었습니다.')},off);return true}
  case 'l-clear':rowSel.clear();render();return true;
  case 'l-unpick':rowSel.delete(v);render();return true;
- case 'l-up':{const n=rowSel.size;sure('선택한 기기 '+n+'대의 사용자에게 업데이트 안내를 보내시겠습니까?','보내기',()=>{rowSel.clear();render();notify('업데이트 안내를 보냈습니다. 실습에서는 실제로 보내지 않습니다.')});return true}
+ case 'l-up':{const n=rowSel.size;sure('선택한 기기 '+n+'대의 사용자에게 업데이트 안내를 보내시겠습니까?','보내기',()=>{rowSel.clear();render();notify('업데이트 안내를 보냈습니다. 실습에서는 실제로 보내지 않습니다.')},'devSend');return true}
  /* 링크 */
  case 'l-more':lsOpen=!lsOpen;render();main.querySelector('.l-tog').focus();return true;
  case 'l-find':{const A_=val('lqA'),B=val('lqB');if(!lsDay(A_)||!lsDay(B))return notify('날짜는 2026.12.23처럼 입력해 주세요.'),true;if(A_>B)return notify('종료일이 시작일보다 빠릅니다.'),true;lsQ={...lsQ,from:A_,to:B,...(lsOpen?{n:val('lqN'),who:val('lqW'),acc:$('#lqC').value}:{})};lsOpen=false;render();notify('검색했습니다.');return true}
- case 'l-link-del':{const k=L.links.find(x=>x.id===v);sure("'"+k.n+"' 링크를 삭제하시겠습니까?",'삭제',()=>{L.links=L.links.filter(x=>x!==k);sub='';render();notify('삭제되었습니다.')},'링크를 받은 사람은 더 이상 열 수 없습니다. 파일이나 폴더는 그대로 남습니다.');return true}
+ case 'l-link-del':{const k=L.links.find(x=>x.id===v);sure("'"+k.n+"' 링크를 삭제하시겠습니까?",'삭제',()=>{L.links=L.links.filter(x=>x!==k);sub='';render();notify('삭제되었습니다.')},'linkDel');return true}
  /* 보안 정책 그룹 */
  case 'l-pol':lsPol=+v;rowSel.clear();render();main.querySelector('.s-item.on').focus({preventScroll:true});return true;
  case 'l-pol-add':case 'l-pol-name':{const g=a==='l-pol-name'?L.pol[lsPol]||L.pol[0]:null;formWin(g?'그룹 이름 변경':'그룹 추가','<input id="lgN" class="f-in" aria-label="그룹명" placeholder="그룹명을 입력해주세요" autocomplete="off" maxlength="30" value="'+html(g?.n||'')+'"><div class="error-msg" id="lgN-error" aria-live="polite"></div>','확인',()=>{if(!need('lgN','그룹명을 입력해주세요.'))return false;const n=val('lgN');if(L.pol.some(x=>x!==g&&x.n===n)){markInvalid('lgN','이미 사용 중인 이름입니다.');return false}return ()=>{if(g)g.n=n;else{L.pol.push({n,who:[]});lsPol=L.pol.length-1;rowSel.clear()}render();notify(g?'저장되었습니다.':'추가되었습니다.')}},{guess:!!g});return true}
- case 'l-pol-del':{const g=L.pol[lsPol]||L.pol[0];sure("'"+g.n+"' 그룹을 삭제하시겠습니까?",'삭제',()=>{L.pol=L.pol.filter(x=>x!==g);lsPol=0;rowSel.clear();render();notify('삭제되었습니다.')},'그룹에 적용한 보안 정책도 함께 풀립니다.');return true}
+ case 'l-pol-del':{const g=L.pol[lsPol]||L.pol[0];sure("'"+g.n+"' 그룹을 삭제하시겠습니까?",'삭제',()=>{L.pol=L.pol.filter(x=>x!==g);lsPol=0;rowSel.clear();render();notify('삭제되었습니다.')},'polDel');return true}
  case 'l-pol-mem':{const g=L.pol[lsPol]||L.pol[0],off={};L.pol.forEach(x=>x.who.forEach(id=>off[id]='이미 '+x.n));lsPick(ids=>{g.who.push(...ids);render();notify('추가되었습니다.')},off);return true}
  /* Bot, 설치 현황 */
  case 'l-bot-add':case 'l-bot-edit':lsBotWin(v);return true;
  case 'l-tree':lsTree=v;render();main.querySelector('.s-item.on').focus({preventScroll:true});return true;
  case 'l-sent':modalType='sent';draft={};showDialog('설치 안내 보낸 이력','<p>최근 20회의 설치 안내 보낸 내역을 확인할 수 있습니다.</p><div class="l-over"><table class="a-table l-sent '+(L.sent.length?'g-mark':'')+'"><thead><tr><th>날짜</th><th>보낸 관리자</th><th>수신인</th><th>다운로드</th></tr></thead><tbody>'+L.sent.map(n=>'<tr><td>2026.12.23</td><td>관리자</td><td>'+n+'명</td><td>'+act('다운로드','no-file','link under','설치 안내 수신인')+'</td></tr>').join('')+'</tbody></table></div>'+(L.sent.length?'':'<p class="find-none">설치 안내 보낸 이력이 없습니다.</p>'),'','l-nofoot l-sent-d');return true;
- case 'l-send':{const n=db.members.filter(m=>['NAVER WORKS 모바일앱','PC'].some(k=>!L.dev[k].some(d=>d[6]===m.id))).length;sure('앱을 설치하지 않은 구성원 '+n+'명에게 설치 안내를 보내시겠습니까?','보내기',()=>{L.sent.unshift(n);L.sent.length=Math.min(20,L.sent.length);render();notify('설치 안내를 보냈습니다. 실습에서는 실제로 보내지 않습니다.')},'실제로는 모든 대상자에게 안내가 한꺼번에 가고, 보낸 뒤에는 취소할 수 없습니다.');return true}
+ case 'l-send':{const n=db.members.filter(m=>['NAVER WORKS 모바일앱','PC'].some(k=>!L.dev[k].some(d=>d[6]===m.id))).length;sure('앱을 설치하지 않은 구성원 '+n+'명에게 설치 안내를 보내시겠습니까?','보내기',()=>{L.sent.unshift(n);L.sent.length=Math.min(20,L.sent.length);render();notify('설치 안내를 보냈습니다. 실습에서는 실제로 보내지 않습니다.')},'insSend');return true}
  /* Apps */
  case 'l-app-add':{const x=lsAppNow(v);formWin('앱 추가','<p><b>'+x.n+'</b> 앱이 '+x.svc+'에 접근하는 것을 허용합니다.</p>'+field('이용 권한',radio('laW',['모든 구성원','일부 구성원'],'모든 구성원')),'추가',()=>{const some=overlay.querySelector('[name=laW]:checked').value==='일부 구성원';return ()=>{x.on='2026.12.23';if(some)x.who=[];else delete x.who;if(some)sub='man|'+v;render();notify('추가되었습니다.')}});return true}
- case 'l-app-del':{const x=lsAppNow(v);sure("'"+x.n+"' 앱을 제거하시겠습니까?",'제거',()=>{x.on='';delete x.who;lsDraft=null;sub='app|'+v;render();notify('제거되었습니다.')},'모든 구성원이 이 앱을 쓸 수 없게 됩니다.');return true}
+ case 'l-app-del':{const x=lsAppNow(v);sure("'"+x.n+"' 앱을 제거하시겠습니까?",'제거',()=>{x.on='';delete x.who;lsDraft=null;sub='app|'+v;render();notify('제거되었습니다.')},'appDel');return true}
  case 'l-man-who':pickWin('구성원 선택',db.members.map(m=>({v:m.name,s:(m.orgs[0]||'')+' · '+m.id+'@school.example'})),l=>{lsDraft.who=db.members.filter(m=>l.includes(m.name)).map(m=>m.id);render()},{sel:lsDraft.who.map(lsName)});return true}
  return false}
 function lsSave(){const L=db.l,p=page.slice(2),d=lsDraft,ok=()=>{lsDraft=null;render();notify('저장되었습니다.')};
- if(p==='state'){const n=d.sts.map(s=>s.n.trim()),i=n.findIndex((x,j)=>!x||n.indexOf(x)!==j);if(i>=0){notify(n[i]?'같은 이름의 상태가 있습니다.':'상태 이름을 입력해 주세요.');main.querySelector('[data-lst="'+i+'"]').focus();return}d.sts.forEach((s,j)=>s.n=n[j]);L.sts=d.sts;L.stOn=d.on;ok()}
+ if(p==='state'){const n=d.sts.map(s=>s.n.trim()),i=n.findIndex((x,j)=>!x||n.indexOf(x)!==j);if(i>=0){notify(n[i]?'같은 이름의 상태가 있습니다.':'상태 이름을 입력해 주세요.');main.querySelector('[data-lst="'+i+'"]').focus();return}d.sts.forEach((s,j)=>s.n=n[j]);const ks=[L.stOn&&!d.on&&'stOff',L.sts.some(s=>!d.sts.some(x=>x.no===s.no&&x.n===s.n))&&d.sts.length<L.sts.length&&'stDel'].filter(Boolean);L.sts=d.sts;L.stOn=d.on;ok();rlSaved(ks)}
  else if(p==='admin'){lsRoleNow().menus=d.menus;ok()}
  else if(p==='domain'){const dom=sub.split('|')[1],v=Object.values(d.urls);if(v.some(x=>!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(x)))return notify('맞춤 URL은 영문 소문자와 숫자로 입력해 주세요.');if(new Set(v).size<v.length)return notify('같은 맞춤 URL을 두 번 쓸 수 없습니다.');L.urls[dom]=d.urls;ok()}
  else{const a=lsAppNow(sub.split('|')[1]);if(d.who)a.who=d.who;else delete a.who;ok()}}
