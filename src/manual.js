@@ -1,0 +1,8 @@
+/* 실습에 맞는 매뉴얼 쪽(첫 쪽). 매뉴얼 판이 바뀌면 여기와 docs/매뉴얼_매핑표.md를 함께 고친다.
+   관리자 매뉴얼은 공개 주소가 정해지면 '관리자'에 주소를, 아래 목록에 org:4 처럼 쪽을 넣는다. 둘 중 하나라도 비면 링크가 나오지 않는다. */
+const manualBase={공통:'https://docs.google.com/presentation/d/1lSfq8OCu61m0b20svnbDXE3dMaA9yJfkLXAyQHjJUGk/preview?slide=id.p',관리자:''};
+const manualPage={msgTeacher:25,msgNew:27,msgFile:29,msgFind:31,msgStudent:36,boardFind:49,boardStudent:50,boardTeacher:51,calView:59,calTeacher:60,calStudent:64,todoTeacher:75,todoStudent:78,todoCheck:80,surveyMake:84,surveyShare:91,surveyStudent:92};
+const manualUrl=k=>{const b=manualBase[tasks[k].role?'공통':'관리자'],n=manualPage[k];return b&&n?b+n:''};
+const manualTag=(k,cls)=>{const u=manualUrl(k);return u?'<a class="'+cls+'" href="'+u+'" target="_blank" rel="noopener" aria-label="'+html(tasks[k].title)+' 매뉴얼 '+manualPage[k]+'쪽, 새 탭에서 열림">매뉴얼 '+manualPage[k]+'쪽 보기</a>':''};
+/* 실습하는 동안 맨 위 막대에 보이는 링크 */
+function manualBar(k){document.querySelector('.training .m-link')?.remove();document.querySelector('.training-actions').insertAdjacentHTML('afterbegin',manualTag(k,'m-link'))}

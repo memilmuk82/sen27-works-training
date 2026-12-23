@@ -1,24 +1,24 @@
-{"name":"msgStudent 1920x1080","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
-{"name":"msgStudent 1366x768","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
-{"name":"msgStudent 768x1024","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
 {"name":"msgStudent 1024x600","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
+{"name":"msgStudent 1920x1080","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
+{"name":"msgStudent 768x1024","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
+{"name":"msgStudent 1366x768","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
 {"name":"msgTeacher 1366x768","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
 {"name":"msgTeacher 1024x600","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
 {"name":"msgTeacher 1920x1080","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
 {"name":"msgTeacher 768x1024","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
-{"name":"X 교사: 학급방에 전송","h":"지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.","e":"END:보낸 곳이 과제와 다릅니다 | 3학년 1반 방에 보냈습니다. 그 방의 모든 멤버가 보게 됩니다. 보내기 전에 위쪽 상대 이름을 확인하세요. | 처음부터 다시 | ","after":1,"clean":1}
 {"name":"X 교사: Shift+Enter 줄바꿈, 빈 전송, 조합 중 Enter","empty":4,"lines":"가나\n","ime":4,"msgs":1}
+{"name":"X 교사: 학급방에 전송","h":"지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.","e":"END:보낸 곳이 과제와 다릅니다 | 3학년 1반 방에 보냈습니다. 그 방의 모든 멤버가 보게 됩니다. 보내기 전에 위쪽 상대 이름을 확인하세요. | 처음부터 다시 | ","after":1,"clean":1}
+{"name":"X 학생: 인용 없이 답장 후 재시도","a":4,"h":"안내를 인용하지 않고 보냈습니다. 안내 말풍선에서 답장을 선택해 다시 보내세요.","end":"DONE"}
 {"name":"msgStudent 375x812","status":"PASS","end":"DONE","g":"ok ok ok ok ok ok"}
 {"name":"X 학생: 없는 방 검색, 검색 없이 방 열기","t":"검색 결과\n검색 종료하기\n메시지방/멤버 이름\n메시지\n최신순 \n\n‘2학년’ 검색 결과가 없습니다. 이름을 다시 확인하세요.","a":1,"direct":1,"h":"지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요."}
-{"name":"X 학생: 인용 없이 답장 후 재시도","a":4,"h":"안내를 인용하지 않고 보냈습니다. 안내 말풍선에서 답장을 선택해 다시 보내세요.","end":"DONE"}
 {"name":"X 학생: 학급방에 답장","e":"END:보낸 곳이 과제와 다릅니다 | 3학년 1반 방에 보냈습니다. 개인 답장은 담임 선생님과의 1:1 방에서 보냅니다. | 처음부터 다시 | 다른 실습 선택"}
-{"name":"msgTeacher 375x812","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
-{"name":"X 학생: 메뉴 Esc, 바깥 클릭, 인용 취소","a":5,"esc":4,"outside":4,"quoted":6,"cancel":4}
-{"name":"X 다른 메뉴, 다른 실습 버튼","toast":"이 실습에서는 다루지 않는 기능입니다.","h":"지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.","at":5}
 {"name":"X 교사: 답장 도착 중 입력 유지","text":"작성 중인 글","focus":"wText","at":5}
-{"name":"X HTML 입력","img":0,"t":"<img src=x onerror=alert(1)>"}
+{"name":"X 학생: 메뉴 Esc, 바깥 클릭, 인용 취소","a":5,"esc":4,"outside":4,"quoted":6,"cancel":4}
 {"name":"X 교사: 전송 후 다른 방, 복귀","a":3,"h":"앞 단계가 바뀌어 3단계로 돌아왔습니다.","c":5,"end":"DONE"}
+{"name":"msgTeacher 375x812","status":"PASS","end":"DONE","g":"ok ok ok ok wait:NO_MARK ok"}
+{"name":"X 다른 메뉴, 다른 실습 버튼","toast":"이 실습에서는 다루지 않는 기능입니다.","h":"지금 순서가 아닌 곳을 눌렀습니다. 강조된 곳을 눌러 주세요.","at":5}
 {"name":"X 초기화","msgs":2,"conv":"왼쪽 목록에서 메시지방을 선택하세요.","trail":false}
+{"name":"X HTML 입력","img":0,"t":"<img src=x onerror=alert(1)>"}
 {"name":"X 선택 화면","t":"학생 따라하기"}
 {"name":"X 터치 길게 누르기","t":true,"m":5,"at":6}
 {"name":"X 키보드만: 학생","menu":5,"end":"DONE"}

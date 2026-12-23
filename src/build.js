@@ -4,8 +4,8 @@ let s=rd('admin_only/app.js');
 const rep=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw Error(n+' matches: '+a.slice(0,70));s=s.replace(a,()=>b)};
 const line=(start,b)=>{const L=s.split('\n'),i=L.filter(x=>x.startsWith(start));if(i.length!==1)throw Error(i.length+' lines: '+start);L[L.indexOf(i[0])]=b;s=L.join('\n')};
 rep('/* Guided practice: wait for meaningful UI actions',rd('board.js')+rd('messages.js')+rd('files.js')+rd('calendar.js')+rd('todo.js')+rd('survey.js')+rd('home.js')+"chat=newChat('교사');\n/* Guided practice: wait for meaningful UI actions");
-rep('let trail=null,typing=0;',rd('message_tasks.js')+rd('board_tasks.js')+rd('plan_tasks.js')+rd('survey_tasks.js')+rd('files_tasks.js')+'let trail=null,typing=0;');
-rep("function render(){\n","function render(){\n if(page==='works'){renderWorks();return}\n");
+rep('let trail=null,typing=0;',rd('message_tasks.js')+rd('board_tasks.js')+rd('plan_tasks.js')+rd('survey_tasks.js')+rd('files_tasks.js')+rd('manual.js')+'let trail=null,typing=0;');
+rep("function render(){\n","function render(){\n if(page==='portal')document.querySelector('.training .m-link')?.remove();\n if(page==='works'){renderWorks();return}\n");
 rep("case 'reset-yes':db=initial();close();choosePage('org');","case 'reset-yes':close();if(page==='works'){chat=newChat(chat.who,chat.app,chat.ready);render();notify('실습을 초기화했습니다.');break}db=initial();choosePage('org');");
 rep('이번 실습에서 변경한 가상 조직, 그룹, 권한, 게시판 및 설비를 모두 초기 상태로 되돌릴까요?','이번 실습에서 바꾼 가상 데이터와 메시지를 모두 처음 상태로 되돌릴까요?');
 rep("const guides={","const guides={\n works:['교사·학생 실습','오른쪽 위 서비스 모음에서 메시지, 게시판, 캘린더, 할 일, 설문을 엽니다.','메시지: 상대 이름을 확인하고 Enter로 보냅니다. Shift+Enter는 줄바꿈입니다. 받은 메시지를 마우스 오른쪽 버튼으로 누르면 답장할 수 있습니다.','게시판: 왼쪽에서 게시판을 고른 뒤 글쓰기를 누릅니다. 고르지 않으면 게시판 선택 창이 열립니다.','캘린더: 일정쓰기에서 시간과 참석자를 정합니다. 초대받은 사람은 일정을 열어 응답합니다.','할 일: 담당자를 한 명으로 맞추고 저장합니다. 담당자는 담당 할 일에서 완료합니다.','설문: 대상 멤버를 확인하고 완료한 뒤 공유합니다. 받은 설문에서 응답합니다.'],");
@@ -35,7 +35,7 @@ function arrange(){
  const b=spots.sort((a,c)=>a.cost-c.cost)[0];panel.style.left=b.x+'px';panel.style.top=b.y+'px';
  arrow.hidden=hit(b,r)>0;arrow.style.left=b.side==='right'?'-6px':b.side==='left'?W-8+'px':clamp(cx-b.x-7,12,W-26)+'px';arrow.style.top=b.side==='below'?'-6px':b.side==='above'?H-8+'px':clamp(cy-b.y-7,12,H-26)+'px';
 }`);
-rep("guide.hidden=true;document.querySelector('.training [data-action=guide]').setAttribute('aria-expanded','false');choosePage('org');Object.keys(opened)","guide.hidden=true;document.querySelector('.training [data-action=guide]').setAttribute('aria-expanded','false');if(tasks[k].role){chat=newChat(tasks[k].role,tasks[k].app,tasks[k].ready);page='works';clearTimeout(typing);trail=null;render();scrollTo(0,0);trail={key:k,i:0,max:0,hint:'',fail:''};paint();main.focus({preventScroll:true});return}choosePage('org');Object.keys(opened)");
+rep("guide.hidden=true;document.querySelector('.training [data-action=guide]').setAttribute('aria-expanded','false');choosePage('org');Object.keys(opened)","guide.hidden=true;document.querySelector('.training [data-action=guide]').setAttribute('aria-expanded','false');manualBar(k);if(tasks[k].role){chat=newChat(tasks[k].role,tasks[k].app,tasks[k].ready);page='works';clearTimeout(typing);trail=null;render();scrollTo(0,0);trail={key:k,i:0,max:0,hint:'',fail:''};paint();main.focus({preventScroll:true});return}choosePage('org');Object.keys(opened)");
 rep('function broken(){',`function track(e){
  const t=tasks[trail.key],was=t.steps[trail.i];if(!was||trail.fail)return;
  trail.fail=t.wrong();const i=t.steps.findIndex(s=>!s.done()),to=i<0?t.steps.length:i,from=trail.i;trail.i=to;
@@ -53,7 +53,7 @@ rep("function paint(scroll=false){","let pressing=false;for(const [n,v] of [['po
 rep("window.addEventListener('resize',arrange);","window.addEventListener('resize',arrange);document.addEventListener('scroll',e=>{if(!panel.contains(e.target))arrange()},true);");
 /* 실습 선택 화면 */
 const a=s.indexOf(" const list=main.querySelector('.unit-list');"),z=s.indexOf(" const intro=main.querySelector('.intro');");if(a<0||z<a)throw Error('portal');
-s=s.slice(0,a)+` const box=who=>Object.entries(tasks).filter(([,t])=>(t.role||'관리자')===who).map(([k,t])=>'<button class="guided-task" data-trail-start="'+k+'"><b>'+html(t.title)+'</b><span>'+html(t.desc)+'</span><small>'+t.steps.length+'단계 · 초기 상태로 시작</small></button>').join('');
+s=s.slice(0,a)+` const box=who=>Object.entries(tasks).filter(([,t])=>(t.role||'관리자')===who).map(([k,t])=>'<div class="task-box"><button class="guided-task" data-trail-start="'+k+'"><b>'+html(t.title)+'</b><span>'+html(t.desc)+'</span><small>'+t.steps.length+'단계 · 초기 상태로 시작</small></button>'+manualTag(k,'task-manual')+'</div>').join('');
  main.querySelector('h2').remove();main.querySelector('.unit-list').remove();
  const about={관리자:'조직·그룹·서비스 권한·게시판·설비 설정',교사:'메시지·게시판·캘린더·할 일·설문으로 안내하고 요청하기',학생:'안내에 답장하고, 일정·할 일·설문에 응답하기'};
  main.querySelectorAll('.role-card').forEach(c=>{const who=c.querySelector('b').textContent;c.disabled=false;c.removeAttribute('data-go');c.dataset.role=who;c.querySelector('p').textContent=about[who]});
