@@ -48,7 +48,7 @@ X('calFree','회색 시간은 거절',async p=>{await run(p,'calFree',4);await p
 X('calEdit','하루만 바뀐다',async p=>{await run(p,'calEdit');return [await p.$$eval('.c-ev',a=>a.map(x=>x.dataset.v+' '+x.textContent.slice(0,8))),['my14 오후 03:00','my28 오후 04:00']]});
 X('calRepeat','저장 뒤 달력과 상세',async p=>{await run(p,'calRepeat');const n=await p.locator('.c-ev').count();await p.click(w('ev','my28'));const t=await p.innerText('.c-det');return [[n,t.includes('12. 28.'),t.includes('매주 월요일')],[2,true,true]]});
 X('msgFix','창 닫기와 Escape',async p=>{await run(p,'msgFix',6);await p.keyboard.press('Escape');const a=await p.locator('.w-dim').count();await rc(1)(p);await p.keyboard.press('Escape');return [[a,await p.locator('.w-menu').count(),await prog(p)],[0,0,5]]});
-X('msgTools','할 일로 보내기로 창 열기',async p=>{await run(p,'msgTools',4);await p.click(w('to-todo'));return [[await p.inputValue('#tTitle'),(await p.innerText('.t-dlg')).includes('3학년 1반')],['[연습] 교실 청소 도구가 부족합니다.',true]]});
+X('msgTools','할 일로 보내기로 창 열기',async p=>{await run(p,'msgTools',4);await p.click(w('to-todo'));await p.click(w('n-go'));const t=await p.innerText('.t-dlg');return [[t.includes('교실 청소 도구가 부족합니다.'),t.includes('3학년 1반')],[true,true]]});
 X('boardNotice','지난 시간 예약 거절',async p=>{await run(p,'boardNotice',5);await p.selectOption('#pH','9시');await p.click(w('pop-ok'));return [[(await toast(p)).includes('뒤의 시간'),await p.locator('.w-pop').count()],[true,1]]});
 X('msgMention','HTML 입력',async p=>{await run(p,'msgMention',5);await p.keyboard.type('<img src=x onerror=alert(1)>');await p.keyboard.press('Enter');return [await p.locator('.w-list img').count(),0]});
 const q=jobs.filter(j=>!only||j[0]===only).map(j=>j[1]);await Promise.all([...Array(6)].map(async()=>{while(q.length)await q.shift()()}));

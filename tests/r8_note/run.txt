@@ -1,0 +1,71 @@
+{"name":"noteReply 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"noteFind 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"noteSend 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"msgProject 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"msgTodo 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"noteWrite 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"noteFind 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"driveLink 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"driveShare 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"driveFolder 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"noteWrite 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"noteSend 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"noteReply 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"msgTodo 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"msgProject 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"driveLink 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"driveShare 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"noteFind 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"driveFolder 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"noteWrite 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"noteReply 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"noteSend 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"msgTodo 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"msgProject 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"driveLink 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"driveShare 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"driveFolder 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"noteFind 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"noteReply 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"noteWrite 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"noteSend 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"msgTodo 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"driveLink 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"msgProject 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"driveShare 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"driveFolder 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"noteFind 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"noteWrite 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"noteReply 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"noteSend 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgTodo 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"driveLink 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgProject 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 다른 방에 등록","status":"PASS","got":[true,""]}
+{"name":"X 없는 말로 검색","status":"PASS","got":[true,""]}
+{"name":"driveShare 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 다른 글에 댓글","status":"PASS","got":[true,""]}
+{"name":"X 다른 메시지를 고름","status":"PASS","got":[true,""]}
+{"name":"X 할 일 메뉴를 고름","status":"PASS","got":[true,""]}
+{"name":"driveFolder 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 새 게시글로 보냄","status":"PASS","got":[true,""]}
+{"name":"X 점검표에 댓글","status":"PASS","got":[true,""]}
+{"name":"X 모든 사람 링크","status":"PASS","got":[true,""]}
+{"name":"X 파일을 삭제","status":"PASS","got":[true,""]}
+{"name":"X 다른 자료의 링크 삭제","status":"PASS","got":[true,""]}
+{"name":"X 제목 없이 등록 거절","status":"PASS","got":[true,0]}
+{"name":"X 편집 권한으로 보냄","status":"PASS","got":[true,""]}
+{"name":"X 다른 주소로 보냄","status":"PASS","got":[true,""]}
+{"name":"X 작성 중 파일을 올림","status":"PASS","got":[true,""]}
+{"name":"X 1:1 방에는 노트로 보내기가 없다","status":"PASS","got":[0,1]}
+{"name":"X Escape로 선택 취소","status":"PASS","got":[0,0,1]}
+{"name":"X HTML 입력","status":"PASS","got":0}
+{"name":"X 폴더를 자기 안으로 옮길 수 없다","status":"PASS","got":0}
+{"name":"X HTML 이름과 같은 이름 거절","status":"PASS","got":[0,true]}
+{"name":"X 검색해서 찾기","status":"PASS","got":[1,1]}
+{"name":"X 파일 첨부하고 알림 끄기","status":"PASS","got":[0,true]}
+{"name":"X 메일로 보내기는 파일이 붙은 메일쓰기","status":"PASS","got":true}
+{"name":"X 취소하면 링크가 남는다","status":"PASS","got":1}
+{"name":"X 이름 바꾸기, 복사, 이동, 휴지통, 복원","status":"PASS","got":[0,1,true,true]}
+{"name":"X 저장 뒤 방으로 돌아오고 할 일에도 있다","status":"PASS","got":["[연습] 축제 준비물 기록",1]}
+PASS 70 / 70

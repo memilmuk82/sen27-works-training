@@ -3,7 +3,7 @@
 const dGuess=t=>'<p class="w-guess">추정 화면: '+t+'</p>';
 const dMonday='2026. 12. 21. (월)';
 /* --- 시작 상태 --- */
-const newDeep=ready=>({plus:false,dots:false,people:false,crew:false,tab:0,wide:['tools','room'].includes(ready),edit:null,ask:null,at:null,tags:[],evs:[],saw:{},invited:0,conf:{at:'게시판',sub:false,main:true,on:{b1:false,b2:true,a1:true},folds:['행정실','학급게시판']},from:''});
+const newDeep=ready=>({plus:false,dots:false,people:false,crew:false,tab:ready==='n-write'?1:0,td:-1,wide:['tools','room'].includes(ready)||nOn(ready),edit:null,ask:null,at:null,tags:[],evs:[],saw:{},invited:0,conf:{at:'게시판',sub:false,main:true,on:{b1:false,b2:true,a1:true},folds:['행정실','학급게시판']},from:''});
 const dClass=ready=>ready==='mention'?[{by:'학생 C',t:'[연습] 청소 당번표를 확인했습니다.',at:'오후 2:25'},{by:'학생 B',t:'[연습] 내일 실습 준비물은 무엇인가요?',at:'오후 2:30'}]:ready==='tools'?[{by:'학생 A',t:'[연습] 교실 청소 도구가 부족합니다.',at:'오후 2:30'}]:[];
 const dDirect=ready=>ready==='fix'?[{me:true,t:'[연습] 내일 3교시 수업 장소는 과학실입니다.',at:'오후 2:48',read:true},{me:true,t:'[연습] 교직원 협의회 자료를 확인해 주세요.',at:'오후 2:50'}]:[];
 const dCal=ready=>ready==='edit'?{ev:{title:'[연습] 학급 상담 시간',start:'오후 03:00',end:'오후 04:00',priv:false,who:['s1'],reply:'',rooms:[],rep:{l:'매주 월요일',u:'매주',n:1,w:[0],end:false},days:[14,21,28],alt:{}}}:{};
@@ -13,17 +13,17 @@ const dSurvey=ready=>ready==='weekly'?{v:'edit',title:'[연습] 주간 학급 �
 /* --- 메시지 --- */
 const wBy=(m,r)=>m.me?chat.who+' A':m.by||r.name;
 const dTagged=m=>(m.tags||[]).reduce((h,n)=>h.split('@'+n).join('<em class="w-tag">@'+n+'</em>'),html(m.t));
-const dCrew=r=>r.id==='class'?[{n:'교사 A',d:'담임',av:'교'},...[...'ABCDEFGHIJKLMN'].map(c=>({n:'학생 '+c,d:'3학년 1반',av:'학'}))]:[...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>({n:'교사 '+c,d:fOrgs[i%5],av:'교'})),...[...'ABCDEFGHIJKLMNOP'].map(c=>({n:'직원 '+c,d:'행정실',av:'직'}))];
+const dCrew=r=>r.id==='fest'?['A','B','C'].map(c=>({n:'교사 '+c,d:fOrgs['ABC'.indexOf(c)],av:'교'})):r.id==='class'?[{n:'교사 A',d:'담임',av:'교'},...[...'ABCDEFGHIJKLMN'].map(c=>({n:'학생 '+c,d:'3학년 1반',av:'학'}))]:[...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>({n:'교사 '+c,d:fOrgs[i%5],av:'교'})),...[...'ABCDEFGHIJKLMNOP'].map(c=>({n:'직원 '+c,d:'행정실',av:'직'}))];
 const dMenu=(cls,label,l)=>'<div class="w-menu '+cls+'" role="menu" aria-label="'+label+'">'+l.map(x=>x?'<button type="button" role="menuitem" data-w="'+(x[1]||'etc')+'" data-v="'+x[0]+'">'+x[0]+'</button>':'<hr>').join('')+'</div>';
 const dPlus=()=>chat.dx.plus?dMenu('w-plus','추가 메뉴',[['할 일 쓰기','p-todo'],['설문','p-survey'],['템플릿'],0,['메시지 예약']]):'';
 const dDots=r=>!chat.dx.dots?'':r.count?dMenu('w-dotm','메시지방 메뉴',[['새 메시지방 만들기'],['화상회의 설정'],['메시지방 설정','people'],0,['Bot 초대'],['통역'],['메일'],['약속 초대','invite'],0,['알림 설정'],['핀 고정'],['배경 바꾸기'],['채널 ID']]):dMenu('w-dotm','메시지방 메뉴',[['초대하기'],['통역'],['메일'],['약속 초대','invite'],0,['알림 설정'],['핀 고정'],['배경 바꾸기'],0,['나가기'],['채널 ID']]);
 function dPeople(r){const l=dCrew(r);return '<div class="w-tabs"><strong>메시지방 설정</strong>'+wBtn('people-x','닫기',wi('x'),'plain')+'</div><div class="w-crew" tabindex="0" role="group" aria-label="멤버 목록"><div class="hd">'+wAvatar(r)+'<b>'+html(r.name)+'</b></div><h2>멤버 ('+l.length+')</h2><small>조직의 멤버는 관리자만 변경할 수 있습니다.</small>'+l.map(p=>'<div><i class="w-av'+(p.av==='학'?' g':'')+'" aria-hidden="true">'+p.av+'</i><span>'+p.n+'<em>'+p.d+'</em></span></div>').join('')+'</div>'}
 const dTabs=['노트','일정','할 일','폴더','콘텐츠'];
 function dSide(r){
- const d=chat.dx,evs=d.evs.filter(e=>e.room===r.id),its=chat.todo.items.map((x,i)=>[x,i]).filter(([x])=>x.room&&r.id==='class');
+ const d=chat.dx,evs=d.evs.filter(e=>e.room===r.id),its=chat.todo.items.map((x,i)=>[x,i]).filter(([x])=>x.room===r.name);
  return '<div class="w-tabs w-stabs">'+dTabs.map((n,i)=>'<button type="button" class="'+(d.tab===i?'on':'')+'" aria-pressed="'+(d.tab===i)+'" data-w="side-tab" data-v="'+i+'">'+n+'</button>').join('')+'</div>'+
  (d.tab===1?'<div class="w-rcal"><header><span>오늘</span><b>2026.12</b>'+wBtn('room-ev','새 일정','새 일정','pri')+'</header><div class="g">'+[...'일월화수목금토'].map(x=>'<u>'+x+'</u>').join('')+[...Array(35)].map((_,i)=>{const n=i-1;return '<span class="'+(n<1||n>31?'off':'')+(n===21?' now':'')+(n===21&&evs.length?' has':'')+'">'+(n<1?30+n:n>31?n-31:n)+'</span>'}).join('')+'</div><h2>12.21 월</h2>'+(evs.map(e=>'<div class="ev"><i></i><span>'+e.s+' - '+e.e+'</span><b>'+html(e.t)+'</b></div>').join('')+(evs.length?dGuess('저장한 일정이 나오는 모습은 실제와 다를 수 있습니다.'):'<small>등록된 일정이 없습니다.</small>'))+'</div>':
- d.tab===2?'<div class="w-rcal"><header><span>전체'+caret+'</span>'+wBtn('p-todo','할 일 쓰기','할 일 쓰기','pri')+'</header><h2>미분류 할 일 ('+its.filter(([x])=>x.done).length+'/'+its.length+')</h2>'+(its.map(([x])=>'<div class="ev"><i></i><b>'+html(x.title)+'</b></div>').join('')||'<small>등록된 할 일이 없습니다.</small>')+'</div>':
+ d.tab===0?nList(r):d.tab===2&&its.some(([,i])=>i===d.td)?nTodo(chat.todo.items[d.td]):d.tab===2?'<div class="w-rcal"><header><span>전체'+caret+'</span>'+wBtn('p-todo','할 일 쓰기','할 일 쓰기','pri')+'</header><h2>미분류 할 일 ('+its.filter(([x])=>x.done).length+'/'+its.length+')</h2>'+(its.map(([x,i])=>'<button type="button" class="ev" data-w="n-td" data-v="'+i+'"><i></i><b>'+html(x.title)+'</b></button>').join('')||'<small>등록된 할 일이 없습니다.</small>')+'</div>':
  '<p>'+['등록된 노트가','','','등록된 폴더가','등록된 콘텐츠가'][d.tab]+' 없습니다.</p>');
 }
 const dNorm=t=>t.replace(/\s/g,'').toUpperCase();
@@ -31,7 +31,7 @@ function dMention(){const d=chat.dx,r=roomOf(chat.room);if(d.at===null||!r?.coun
 document.addEventListener('input',e=>{if(e.target.id!=='wText'||page!=='works')return;const t=e.target,d=chat.dx,m=t.value.slice(0,t.selectionStart).match(/@([^@\n]{0,8})$/),q=m?m[1]:null;d.at=q===null||d.tags.some(n=>q.startsWith(n+' ')||q===n)?null:q;const box=main.querySelector('.w-atbox');if(box)box.innerHTML=dMention()});
 function dSaveEdit(text){const d=chat.dx;if(d.edit===null)return false;const m=chat.msgs[chat.room][d.edit];if(text===m.t){notify('바뀐 내용이 없습니다. 내용을 고친 뒤 Enter를 누르세요.');return true}m.t=text;m.ed=true;d.edit=null;chat.drafts[chat.room]='';render();wFocusText();return true}
 /* 메시지방에서 다른 서비스의 쓰기 창으로 넘어간다 */
-function dToTodo(title){if(chat.who!=='교사'){notify('학생의 할 일 쓰기는 이 실습에서 다루지 않습니다.');return}const r=roomOf(chat.room);chat.view='todo';Object.assign(chat.todo,{dlg:true,room:r?.id==='class'?'3학년 1반':'',title:title||'',ok:title?{title:true}:{}});render();$('#tTitle').focus({preventScroll:true})}
+function dToTodo(title,link){if(chat.who!=='교사'){notify('학생의 할 일 쓰기는 이 실습에서 다루지 않습니다.');return}const r=roomOf(chat.room);chat.view='todo';Object.assign(chat.todo,{dlg:true,room:r?.count&&(link||r.id==='class')?r.name:'',link:link||null,back:link?'message':'',title:title||'',ok:title?{title:true}:{}});render();$('#tTitle').focus({preventScroll:true})}
 function dToCal(all){if(chat.who!=='교사'){notify('학생의 일정쓰기는 이 실습에서 다루지 않습니다.');return}const r=roomOf(chat.room),c=chat.cal;c.ret='';dCalReset(c);Object.assign(c,{mode:'edit',det:false,ret:'message',box:all?'':r.id,who:!all?[]:r.id==='direct'?['s1']:r.id==='class'?['s1','s3','s4']:[],more:!all||!r.count?0:r.id==='class'?r.count-4:r.count-1});if(all)chat.dx.invited++;chat.view='cal';render();$('#cTitle').focus({preventScroll:true})}
 /* --- 환경설정 --- */
 const dNavs=['개인정보','보안','알림','게시판','메시지','메일','캘린더','주소록','드라이브'];
@@ -91,9 +91,9 @@ function dDialog(){
 }
 /* 펼친 메뉴의 바깥을 누르면 닫는다 */
 function dShut(w,t){
- if(t.closest('#trailPanel'))return false;const d=chat.dx,c=chat.cal,o=chat.todo;let was=false;
+ if(t.closest('#trailPanel'))return false;const vd=chat.dr;const d=chat.dx,c=chat.cal,o=chat.todo;let was=false;
  const off=(on,keep,fn)=>{if(on&&!t.closest(keep)){fn();was=true}};
- off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');
+ off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');off(vd.nm,'.dv-nm,[data-w=dv-new]',()=>vd.nm=false);off(vd.sh,'.dv-sh,[data-w=dv-sh]',()=>vd.sh=false);off(vd.ctx,'.dv-ctx,[data-w=dv-more]',()=>vd.ctx=null);
  return was;
 }
 function dEsc(){
@@ -119,11 +119,11 @@ function wDeepClick(w,v){
  else if(w==='plus'){d.plus=!d.plus;d.dots=false;render();foc('.w-plus button')}
  else if(w==='dots'){d.dots=!d.dots;d.plus=false;render();foc('.w-dotm button')}
  else if(w==='p-todo'){d.plus=false;dToTodo()}
- else if(w==='to-todo'){const t=chat.msgs[chat.room][chat.menu.i].t;chat.menu=null;dToTodo(t)}
+ else if(w==='to-todo'){if(chat.who!=='교사'){chat.menu=null;render();notify('학생의 할 일 쓰기는 이 실습에서 다루지 않습니다.');return true}nPick('todo')}
  else if(w==='p-survey'){d.plus=false;if(chat.who!=='교사'){notify('학생의 설문 만들기는 이 실습에서 다루지 않습니다.');render();return true}chat.view='survey';chat.survey.v='list';chat.survey.kind=true;render()}
  else if(w==='people'){d.dots=false;d.people=true;d.crew=chat.room;render();foc('.w-crew')}
  else if(w==='people-x'){d.people=false;render()}
- else if(w==='side-tab'){d.tab=+v;d.saw[v]=true;render()}
+ else if(w==='side-tab'){d.tab=+v;d.td=-1;d.saw[v]=true;render()}
  else if(w==='room-ev')dToCal(false);
  else if(w==='invite'){d.dots=false;dToCal(true)}
  else if(w==='at-pick'){const t=$('#wText'),p=t.selectionStart,a=t.value.slice(0,p).replace(/@[^@\n]*$/,'@'+v+' ');chat.drafts[chat.room]=a+t.value.slice(p);if(!d.tags.includes(v))d.tags.push(v);d.at=null;render();wFocusText()}
