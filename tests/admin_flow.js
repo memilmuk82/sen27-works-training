@@ -4,6 +4,7 @@ const APP=fs.readFileSync(__dirname+'/../dist/app.js','utf8').replace('let wKeys
 const P=p=>`[data-parent="${p}"]`,G=g=>`[data-go="${g}"]`,T=t=>`[data-tab="${t}"]`,A=(a,v)=>`[data-action="${a}"]`+(v!==undefined?`[data-value="${v}"]`:'');
 const top='#overlay .a-ask:last-child ',mem=[P('members'),G('member')],org=[P('members'),G('org')],grp=[P('members'),G('group')],bd=[P('services'),G('board')],cal=[P('services'),G('calendar')],pop=(k,i)=>[A('more',k),A('pop-pick',i)];
 const se=(p,g,t)=>[P(p),G('s:'+g),...(t?[T(t)]:[])];
+const li=(p,g,...r)=>[P(p),G('l:'+g),...r],mk=[A('l-role-add'),['#lrN','연습 권한'],A('form-ok')],pg=[A('l-pol-add'),['#lgN','대외비 취급자'],A('form-ok')],up=T('관리자');
 const F={
 '구성원 추가':[[...mem,A('member-add'),['#maA','김'],['#maB','연습'],['#maId','newone'],['#maKey','newone'],A('ma-org'),'[name=ppick][value="교무부"]',A('pp-ok'),A('ma-save')],d=>d.members.some(m=>m.name==='김 연습'&&m.orgs[0]==='교무부')&&d.members.length===13],
 '빈 칸이면 추가되지 않음':[[...mem,A('member-add'),A('ma-save')],async(d,p)=>d.members.length===12&&/이름을/.test(await p.textContent('#maB-error'))],
@@ -81,6 +82,34 @@ const F={
 '파트너 접근 허용':[[...se('partner','partner'),'[data-set=paA][value="허용"]',A('set-save')],d=>d.settings['s:partner'].paA==='허용'],
 '메일 보안을 끄면 메일 설정도 잠김':[[...se('security','mailsec'),A('set-open','msGet'),'[data-set=msGet]',A('set-save'),P('services'),G('s:mail')],async(d,p)=>await p.locator(A('x-imap')).isDisabled()],
 '탭을 옮기면 저장 안 한 값은 버림':[[...se('services','drive'),A('set-open','drAsk'),'[data-set=drAsk]',T('개인 폴더'),T('일반')],d=>d.settings['s:drive'].drAsk],
+'도메인 추가 세 단계':[li('base','domain',A('l-dom'),['#ldN','new.example'],A('l-dom-1'),A('l-dom-2'),A('l-dom-3')),d=>d.l.doms.length===2&&d.l.doms[1].n==='new.example'],
+'잘못된 도메인은 넘어가지 않음':[li('base','domain',A('l-dom'),['#ldN','잘못'],A('l-dom-1')),async(d,p)=>d.l.doms.length===1&&/확인/.test(await p.textContent('#ldN-error'))],
+'맞춤 URL 저장':[li('base','domain',A('sub'),'[data-lurl=talk]',['[data-lurlv=talk]','chat'],A('l-save')),d=>d.l.urls['school.example'].talk==='chat'],
+'상태 추가하고 순서 바꾸기':[li('members','state',A('l-st-edit'),A('l-st-add'),['[data-lst="4"]','수업 중'],async p=>{await p.locator('[data-grip]').last().focus();await p.keyboard.press('ArrowUp')},A('l-save')),d=>d.l.sts.length===5&&d.l.sts[3].n==='수업 중'],
+'이름 없는 상태는 저장 안 됨':[li('members','state',A('l-st-edit'),A('l-st-add'),A('l-save')),d=>d.l.sts.length===4],
+'상태 취소':[li('members','state',A('l-st-edit'),A('l-st-add'),A('l-cancel')),d=>d.l.sts.length===4],
+'부관리자 추가와 해제':[li('security','admin',A('l-role','부관리자'),up,A('l-ad-add'),'[name=lpick][value=teacher2]',A('l-pick-ok'),A('l-ad-del','teacher1'),A('sure-yes')),d=>d.l.roles[1].who.join()==='teacher2'],
+'운영 관리자는 구성원 수정과 같은 값':[li('security','admin',A('l-role','운영 관리자'),up,A('l-ad-add'),'[name=lpick][value=teacher3]',A('l-pick-ok'),P('members'),G('member'),A('member-open','teacher3'),A('member-edit')),async(d,p)=>d.members[2].x.op&&/권한 있음/.test(await p.textContent('.me-line.adm'))],
+'이미 관리자인 사람은 고를 수 없음':[li('security','admin',A('l-role','운영 관리자'),up,A('l-ad-add')),async(d,p)=>await p.locator('[name=lpick][value=teacher1]').isDisabled()],
+'권한 만들고 메뉴 고르기':[li('security','admin',...mk,'[data-lperm="구성원/조직"]','[data-lperm="서비스/게시판"]',A('l-save')),d=>d.l.roles[3].menus.length===2],
+'외부 대화 URL 재설정':[li('security','talk',A('l-url','teacher1'),A('sure-yes')),async(d,p)=>d.l.spin===1],
+'외부 대화 삭제 후 다시 추가':[li('security','talk','[data-row="교사 B"]',A('rows-del'),A('sure-yes'),A('l-talk-add'),'[name=lpick][value=teacher2]',A('l-pick-ok')),async(d,p)=>d.l.talk.LINE.length===12&&d.l.talk.LINE[11].id==='teacher2'&&await p.locator(A('l-talk-add')).isDisabled()],
+'기기 업데이트 안내':[li('security','device',T('PC'),'#rowsAll',A('l-up'),A('sure-yes')),async(d,p)=>await p.locator('.l-pk').count()===0],
+'최신 기기는 고를 수 없음':[li('security','device'),async(d,p)=>await p.locator('.cb:disabled').count()===3],
+'링크 조건 검색':[li('security','link',A('l-more'),['#lqW','교사 B'],A('l-find')),async(d,p)=>await p.locator('.a-table tbody tr').count()===1],
+'링크 기간 검색':[li('security','link',['#lqA','2026.12.01'],A('l-find')),async(d,p)=>await p.locator('.a-table tbody tr').count()===1],
+'링크 삭제':[li('security','link',A('sub','link|k2'),A('l-link-del'),A('sure-yes')),async(d,p)=>d.l.links.length===2&&await p.locator('.a-table tbody tr').count()===2],
+'보안 정책 그룹 만들기':[li('security','pgroup',...pg,A('l-pol-mem'),'[name=lpick][value=teacher1]','[name=lpick][value=teacher4]',A('l-pick-ok')),d=>d.l.pol[0].n==='대외비 취급자'&&d.l.pol[0].who.length===2],
+'보안 정책 그룹에서 빼기':[li('security','pgroup',...pg,A('l-pol-mem'),'[name=lpick][value=teacher1]','[name=lpick][value=teacher4]',A('l-pick-ok'),'[data-row="교사 A"]',A('rows-del'),A('sure-yes')),d=>d.l.pol[0].who.join()==='teacher4'],
+'Bot 추가 후 삭제':[li('services','bot',A('sub'),A('l-bot-add'),A('form-ok'),'[data-row]',A('rows-del'),A('sure-yes')),async(d,p)=>d.l.bots.length===0&&await p.locator('.a-empty').count()===1],
+'설치 안내 이력':[li('stats','install',A('l-send'),A('sure-yes'),A('l-sent')),async(d,p)=>d.l.sent.length===1&&await p.locator('.l-sent tbody tr').count()===1],
+'설치 현황 조직별':[li('stats','install',A('l-tree','교무부')),async(d,p)=>await p.locator('.a-table tbody tr').count()===4],
+'앱 추가':[li('apps','apps',A('sub','app|cad'),A('l-app-add'),A('form-ok'),G('l:installed')),async(d,p)=>await p.locator('.l-row').count()===5],
+'앱 이용 권한 바꾸기':[li('apps','installed',A('sub','app|news'),A('sub','man|news'),'[name=lman][value=some]',A('l-man-who'),'[name=ppick][value="교사 C"]',A('pp-ok'),A('l-save')),d=>d.l.apps.at(-1).who.join()==='teacher3'],
+'앱 제거':[li('apps','apps',A('sub','app|team'),A('sub','man|team'),A('l-app-del'),A('sure-yes')),d=>!d.l.apps[2].on],
+'유료 앱은 추가할 수 없음':[li('apps','apps',A('sub','app|pay')),async(d,p)=>await p.locator(A('l-app-add')).isDisabled()],
+'첫 화면에서 관리자 권한 열기':[[A('jump','home'),A('jump','l:admin')],async(d,p)=>/관리자 권한/.test(await p.textContent('#main h1'))],
+'메뉴 검색으로 기기 현황 열기':[[['#menuQ','기기 현황'],'#menuHits button'],async(d,p)=>/기기 현황/.test(await p.textContent('#main h1'))],
 '설정도 초기화됨':[[...se('partner','partner'),'[data-set=paA][value="허용"]',A('set-save'),'.training '+A('reset'),A('reset-yes')],d=>d.settings['s:partner'].paA==='허용하지 않음']
 };
 (async()=>{const b=await chromium.launch({channel:'chrome'}),q=Object.entries(F);let bad=0;await Promise.all(Array.from({length:6},async()=>{let j;while(j=q.shift()){const [n,[st,ok]]=j,p=await b.newPage({viewport:{width:1366,height:768},locale:'ko-KR'}),errs=[];p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/app.js',r=>r.fulfill({contentType:'text/javascript',body:APP}));let r='';try{await p.goto(U+'#org');await p.click('[data-trail=stop]');for(const s of st){if(typeof s==='function')await s(p);else if(Array.isArray(s))await p.fill(s[0],s[1]);else{const l=p.locator(top+s);await (await l.count()?l:p.locator(s)).first().click()}}if(!await ok(await p.evaluate(()=>__db()),p))r='결과가 다름'}catch(e){r=e.message.split('\n').slice(0,2).join(' ')+(errs[0]||'')}if(errs.length)r+=' JS '+errs[0];if(r)bad++;console.log(r?'FAIL':'PASS',n,r);await p.close()}}));await b.close();console.log('전체',Object.keys(F).length,'문제',bad)})();
