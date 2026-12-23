@@ -65,7 +65,7 @@ const wPin='<svg class="w-pin" width="18" height="18" viewBox="0 0 18 18" aria-h
 const wBlank='<svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><rect width="36" height="34" rx="5" fill="#e4e6ea"/><rect x="3.500" y="3.500" width="29" height="27" rx="2" fill="#fff"/><path fill="#e4e6ea" d="M3.500 26.500 14 15l8 8.500 4-3.500 6.500 6v4.500h-29zM28 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>';
 const wApps=[['home','홈'],['chat','메시지'],['mail','메일'],['cal','캘린더'],['board','게시판'],['drive','드라이브'],['task','할 일'],['survey','설문'],['project','프로젝트'],['book','주소록'],['apps','Apps']];
 let wKeys=[]; /* 최근에 누른 곳. 창을 닫으면 여기로 초점을 돌린다 */
-function renderWorks(){
+function renderWorks(){rlWorks();
  const had=!!main.querySelector('.works .w-dim,.w-dim');
  const act=document.activeElement,name=wNames[chat.view],find={home:'검색',board:'게시글 검색',message:'메시지 검색',cal:'내 일정 검색',todo:'내 할 일 검색',mail:'메일 검색',book:'연락처, 태그 검색',drive:'이름, 문서 내 텍스트 검색'}[chat.view],mine=wNames[chat.app],key=act?.id&&act.closest('.works')&&/^(INPUT|TEXTAREA)$/.test(act.tagName)?'#'+act.id:act?.tagName==='SELECT'&&act.dataset.f?'select[data-f="'+act.dataset.f+'"]':act?.dataset?.w?'[data-w="'+act.dataset.w+'"][data-v="'+act.dataset.v+'"]':'';
  const top=(k,l,w='etc',v='')=>wBtn(w,l,wTop[k]?wS(wTop[k]):wi(k),'plain'+(w==='app'&&v===name?' now':'')+(k==='bell'?' bell':''),v);
