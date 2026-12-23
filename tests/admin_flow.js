@@ -3,6 +3,7 @@ const fs=require('fs'),{chromium}=require('playwright-core');const U=process.arg
 const APP=fs.readFileSync(__dirname+'/../dist/app.js','utf8').replace('let wKeys=',()=>"window.__db=()=>JSON.parse(JSON.stringify(db));let wKeys=");
 const P=p=>`[data-parent="${p}"]`,G=g=>`[data-go="${g}"]`,T=t=>`[data-tab="${t}"]`,A=(a,v)=>`[data-action="${a}"]`+(v!==undefined?`[data-value="${v}"]`:'');
 const top='#overlay .a-ask:last-child ',mem=[P('members'),G('member')],org=[P('members'),G('org')],grp=[P('members'),G('group')],bd=[P('services'),G('board')],cal=[P('services'),G('calendar')],pop=(k,i)=>[A('more',k),A('pop-pick',i)];
+const se=(p,g,t)=>[P(p),G('s:'+g),...(t?[T(t)]:[])];
 const F={
 '구성원 추가':[[...mem,A('member-add'),['#maA','김'],['#maB','연습'],['#maId','newone'],['#maKey','newone'],A('ma-org'),'[name=ppick][value="교무부"]',A('pp-ok'),A('ma-save')],d=>d.members.some(m=>m.name==='김 연습'&&m.orgs[0]==='교무부')&&d.members.length===13],
 '빈 칸이면 추가되지 않음':[[...mem,A('member-add'),A('ma-save')],async(d,p)=>d.members.length===12&&/이름을/.test(await p.textContent('#maB-error'))],
@@ -41,6 +42,45 @@ const F={
 '회사 캘린더 켜고 일정 쓰기':[[...cal,A('set-open','company'),'[data-set="company"]',A('set-save'),T('회사 캘린더'),A('cc-new'),['#ceT','개교기념일'],A('form-ok')],async(d,p)=>d.company.length===1&&/개교기념일/.test(await p.textContent('.cc'))],
 '설비 카테고리':[[...cal,T('설비'),A('fac-cat-add'),['#fcName','회의 공간'],A('form-ok'),A('facility-add'),['#entryName','소회의실'],'[name=category]',A('facility-save'),A('fac-cat','회의 공간')],async(d,p)=>d.facilities[2].cat==='회의 공간'&&await p.locator('.fac-card tbody tr').count()===1],
 '메뉴 검색':[[['#menuQ','회사 캘'],'#menuHits button'],async(d,p)=>await p.locator('.tabs .on').innerText()==='회사 캘린더'],
-'초기화하면 되돌아감':[[...org,'[data-row="교무부"]',A('rows-del'),A('sure-yes'),'.training '+A('reset'),A('reset-yes')],d=>d.organizations.length===3&&!d.trash.org.length]
+'초기화하면 되돌아감':[[...org,'[data-row="교무부"]',A('rows-del'),A('sure-yes'),'.training '+A('reset'),A('reset-yes')],d=>d.organizations.length===3&&!d.trash.org.length],
+/* 2번 묶음: 설정 메뉴 */
+'스페이스 이름 저장':[[...se('base','space'),['[data-setin=spName]','연습중학교'],A('set-save')],d=>d.settings['s:space'].spName==='연습중학교'],
+'스페이스 이름이 비면 저장 안 됨':[[...se('base','space'),['[data-setin=spName]',''],A('set-save')],d=>d.settings['s:space'].spName==='연습학교'],
+'스페이스 언어 취소':[[...se('base','space'),...pop('set|spLang',1),A('set-cancel')],async(d,p)=>d.settings['s:space'].spLang==='한국어'&&await p.locator('#main [data-action="set-save"]').first().isDisabled()],
+'컬러 고르고 저장':[[...se('base','custom'),A('x-hue','#03C75A'),A('set-save')],d=>d.settings['s:custom'].cuColor==='#03C75A'],
+'컬러 직접 입력':[[...se('base','custom'),['#xHex','e5484d'],async p=>p.locator('#xHex').blur(),A('set-save')],d=>d.settings['s:custom'].cuColor==='#E5484D'],
+'맞춤 설정 초기화':[[...se('base','custom'),A('x-hue','#03C75A'),A('set-save'),A('x-reset'),A('sure-yes')],d=>d.settings['s:custom'].cuColor==='#1B75BC'],
+'서비스 순서 키보드':[[...se('base','custom','PC앱'),async p=>{await p.focus('[data-ord="cuPc|0"]');await p.keyboard.press('ArrowRight')},A('set-save')],d=>d.settings['s:custom'].cuPc[1]==='홈'],
+'서비스 순서 끌기':[[...se('base','custom','PC앱'),async p=>{const a=await p.locator('[data-ord="cuPc|0"]').boundingBox(),b=await p.locator('[data-ord="cuPc|2"]').boundingBox();await p.mouse.move(a.x+20,a.y+20);await p.mouse.down();await p.mouse.move(b.x+20,b.y+20,{steps:5});await p.mouse.up()},A('set-save')],d=>d.settings['s:custom'].cuPc[2]==='홈'],
+'바로가기 추가':[[...se('base','custom','모바일앱'),A('x-short','cuApp|'),['#xsN','급식'],['#xsU','https://school.example/meal'],A('form-ok'),A('set-save')],d=>d.settings['s:custom'].cuApp[1].n==='급식'],
+'빈 바로가기는 저장 안 됨':[[...se('base','custom','PC웹'),A('x-web-add'),A('set-save')],d=>d.settings['s:custom'].cuWeb.length===1],
+'2단계 인증 필수':[[...se('security','acct'),A('set-open','ac2'),'[data-set=ac2]',A('set-save')],d=>/^필수/.test(d.settings['s:acct'].ac2)],
+'지정 IP가 없으면 저장 안 됨':[[...se('security','net'),'[data-set=neIp][value^=지정한]',A('set-save')],d=>/^모든/.test(d.settings['s:net'].neIp)],
+'지정 IP 저장':[[...se('security','net'),'[data-set=neIp][value^=지정한]',['#neNew','192.0.2.10'],A('x-ip'),['#neNew','300.1.1.1'],A('x-ip'),A('set-save')],d=>d.settings['s:net'].neIps.join()==='192.0.2.10'],
+'잠금 해제 횟수':[[...se('security','mobile'),A('set-open','moTry'),...pop('set|moTry',0),A('set-save')],d=>/^3회/.test(d.settings['s:mobile'].moTry)],
+'외부 MDM':[[...se('security','mobile'),A('set-open','moAdv'),A('x-mdm'),'#xMdm',A('form-ok'),A('set-save')],d=>d.settings['s:mobile'].moMdm],
+'확장자 추가와 해제':[[...se('security','file'),A('set-open','fiExt'),A('x-ext','js'),['#fiNew','.ISO'],A('x-ext-add'),['#fiNew','cmd'],A('x-ext-add'),A('set-save')],d=>d.settings['s:file'].fiAdd.join()==='iso'&&!d.settings['s:file'].fiExt.includes('js')],
+'보안 등급':[[...se('security','mailsec','보안 등급'),A('set-open','gAll'),'[data-set=gD]',...pop('set|gBt|g',2),A('set-save')],d=>d.settings['s:mailsec'].gD&&d.settings['s:mailsec'].gBt==='1개월'],
+'메시지 회수 시간':[[...se('services','msg'),A('set-open','mgBack'),...pop('set|mgBack',0),A('set-save')],d=>d.settings['s:msg'].mgBack==='1시간'],
+'LINE 대화 권한 지정':[[...se('services','msg','외부 사용자와 대화'),A('x-who','mgLp'),'[name=ppick][value="교사 B"]',A('pp-ok'),A('set-save')],d=>d.settings['s:msg'].mgLp.join()==='교사 B'],
+'메일 용량 범위':[[...se('services','mail'),A('set-open','maMax'),['[data-setin=maMax]','30'],A('set-save')],d=>d.settings['s:mail'].maMax==='25'],
+'메일 용량 저장':[[...se('services','mail'),A('set-open','maMax'),['[data-setin=maMax]','20'],A('set-save')],d=>d.settings['s:mail'].maMax==='20'],
+'IMAP 추가와 삭제':[[...se('services','mail'),A('x-imap'),['#xiN','이전 메일'],['#xiH','imap.school.example'],A('form-ok'),A('x-imap-del','0'),A('sure-yes')],d=>!d.x.imap.length],
+'서명 추가와 수정':[[...se('services','mail','서명'),A('x-sign',''),['#xgN','기본'],['#xgT','연습학교'],A('form-ok'),A('x-sign','0'),['#xgT','연습학교 교무부'],A('form-ok')],d=>d.x.signs.length===1&&d.x.signs[0].t==='연습학교 교무부'],
+'수신 차단 IP':[[...se('services','mail','송수신 설정'),A('x-route','ipNo'),'#xrOn',['#xrV','192.0.2.7'],A('form-ok')],d=>d.x.route.ipNo.on],
+'연락처 찾고 지우기':[[...se('services','book','외부 연락처 관리'),A('find-open'),['#listSearch','버스'],'#rowsAll',A('rows-del'),A('sure-yes')],d=>d.x.contacts.length===7&&!d.x.contacts.some(c=>/버스/.test(c.n))],
+'연락처 마스터 기준':[[...se('services','book','외부 연락처 관리'),'#xBy'],async(d,p)=>d.x.byMaster&&/교사 A/.test(await p.locator('.x-tbl tbody tr').nth(2).innerText())],
+'개인 폴더 용량과 예외':[[...se('services','drive','개인 폴더'),A('set-open','drMax'),...pop('set|drMax',1),A('x-who','drFree'),'[name=ppick][value="교사 A"]',A('pp-ok'),A('set-save')],d=>d.settings['s:drive'].drMax==='10GB'&&d.settings['s:drive'].drFree.length===1],
+'파일 이전':[[...se('services','drive','파일 이전'),['#xFrom','교사 A'],A('x-pick','교사 A'),A('x-next'),['#xTo','교사 B'],A('x-pick','교사 B'),A('x-run'),A('sure-yes')],d=>d.x.moves[0].join()==='교사 A,교사 B,구성원 파일'],
+'설문 작성자 위임':[[...se('services','surv','작성자 위임'),['#xFrom','교사 A'],A('x-pick','교사 A'),A('x-survs'),'[name=ppick]',A('pp-ok'),A('x-next'),['#xTo','교사 D'],A('x-pick','교사 D'),A('x-run'),A('sure-yes')],d=>d.x.survs[0].w==='교사 D'&&d.x.survs[2].w==='교사 A'&&d.x.hands.length===1],
+'템플릿 추가하고 끄기':[[...se('services','surv','템플릿'),A('x-temp'),['#xtN','동아리 신청'],A('form-ok'),'[data-xtemp="12"]'],d=>d.x.temps.length===13&&!d.x.temps[12].on],
+'설문 삭제':[[...se('services','surv','설문 목록'),'[data-row="학교 축제 의견 조사"]',A('rows-del'),A('sure-yes')],d=>d.x.survs.length===4],
+'프로젝트 휴지통':[[...se('services','proj'),A('set-open','prBin'),...pop('set|prBin',2),A('set-save')],d=>/^90일/.test(d.settings['s:proj'].prBin)],
+'템플릿 끄기':[[...se('services','tpl'),A('set-open','teOn'),'[data-set=teOn]',A('set-save')],d=>!d.settings['s:tpl'].teOn],
+'화상 회의 제한 모드':[[...se('services','meet'),A('set-open','meBand'),'[data-set=meBand][value="제한 모드"]',A('set-save')],d=>d.settings['s:meet'].meBand==='제한 모드'],
+'파트너 접근 허용':[[...se('partner','partner'),'[data-set=paA][value="허용"]',A('set-save')],d=>d.settings['s:partner'].paA==='허용'],
+'메일 보안을 끄면 메일 설정도 잠김':[[...se('security','mailsec'),A('set-open','msGet'),'[data-set=msGet]',A('set-save'),P('services'),G('s:mail')],async(d,p)=>await p.locator(A('x-imap')).isDisabled()],
+'탭을 옮기면 저장 안 한 값은 버림':[[...se('services','drive'),A('set-open','drAsk'),'[data-set=drAsk]',T('개인 폴더'),T('일반')],d=>d.settings['s:drive'].drAsk],
+'설정도 초기화됨':[[...se('partner','partner'),'[data-set=paA][value="허용"]',A('set-save'),'.training '+A('reset'),A('reset-yes')],d=>d.settings['s:partner'].paA==='허용하지 않음']
 };
 (async()=>{const b=await chromium.launch({channel:'chrome'}),q=Object.entries(F);let bad=0;await Promise.all(Array.from({length:6},async()=>{let j;while(j=q.shift()){const [n,[st,ok]]=j,p=await b.newPage({viewport:{width:1366,height:768},locale:'ko-KR'}),errs=[];p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/app.js',r=>r.fulfill({contentType:'text/javascript',body:APP}));let r='';try{await p.goto(U+'#org');await p.click('[data-trail=stop]');for(const s of st){if(typeof s==='function')await s(p);else if(Array.isArray(s))await p.fill(s[0],s[1]);else{const l=p.locator(top+s);await (await l.count()?l:p.locator(s)).first().click()}}if(!await ok(await p.evaluate(()=>__db()),p))r='결과가 다름'}catch(e){r=e.message.split('\n').slice(0,2).join(' ')+(errs[0]||'')}if(errs.length)r+=' JS '+errs[0];if(r)bad++;console.log(r?'FAIL':'PASS',n,r);await p.close()}}));await b.close();console.log('전체',Object.keys(F).length,'문제',bad)})();
