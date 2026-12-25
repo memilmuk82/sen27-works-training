@@ -33,3 +33,7 @@ function reveal(m){
   if(s.position==='fixed')return;
  }
 }
+/* 좁은 화면에서 넓은 표를 한 줄씩 묶어 세로로 보일 때 쓸 칸 이름 */
+const wideT='.l-over table,.l-card .a-table,.l-role .a-table,.ts-own .a-table,.x-tbl .a-table,.bu .a-card table';
+const nameCells=()=>{for(const t of document.querySelectorAll(wideT)){if(t.dataset.th)continue;t.dataset.th=1;const h=[...t.querySelectorAll('thead th')].map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.tiny-q,input').forEach(x=>x.remove());c.querySelectorAll('i').forEach(x=>x.replaceWith(' · '));return c.textContent.replace(/[↓↑]/g,'').trim()});for(const r of t.tBodies[0]?.rows||[])[...r.cells].forEach((c,i)=>{if(h[i])c.dataset.th=h[i]})}};
+new MutationObserver(nameCells).observe(document.body,{childList:true,subtree:true});nameCells();
