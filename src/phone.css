@@ -1,0 +1,26 @@
+/* ===== 휴대폰과 폴더블 ===== */
+@supports(height:100dvh){:root{--vh:100dvh}}
+/* 아이폰은 글자가 16px보다 작은 입력 칸을 누르면 화면을 확대한다 */
+@supports(-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
+.m-link i{font-style:normal;white-space:pre}
+@media(pointer:coarse){button,a,label,.dv-r{touch-action:manipulation}.w-bub,.dv-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+/* 마우스를 올려야 보이던 단추 */
+@media(hover:none){.dv-r .ac,.w-frow .w-go,.works .c-cals .cal-more{opacity:1}}
+@media(max-width:620px){
+ .training{padding:5px 8px;row-gap:5px;top:0}.training>div:first-child{gap:6px}.training-actions{flex:1 1 100%;gap:4px!important}.training-actions button{font-size:12px;padding:3px 7px;min-height:30px}.training .m-link{font-size:12px}.training .m-link i{display:none}
+ .appbar{position:static}#overlay{inset:var(--train,40px) 0 0}
+ .works nav{min-height:0;position:static}
+}
+@media(max-height:600px) and (pointer:coarse){.appbar{position:static}nav#sidebar{top:var(--train,40px);max-height:calc(100vh - var(--train,40px));min-height:0}}
+#trailPanel.dock{width:min(calc(100vw - 16px),520px);padding:8px 12px}#trailPanel.dock p{font-size:15px;margin:2px 0}#trailPanel.dock p.b-why{font-size:13px}#trailPanel.dock .b-ask{margin:6px 0 2px;gap:6px}#trailPanel.dock .b-ask button{padding:0 9px;min-height:36px;font-size:13.5px}#trailPanel.dock .b-ask small{display:none}
+@media(max-width:620px){#trailPanel .b-ask button{white-space:normal;max-width:100%;text-align:left}.works .dv-up>:not(header){display:none}.works .dv-up{padding:4px 14px}}
+@media(pointer:coarse){#toast{z-index:33}}
+/* 키가 낮은 화면(폴드를 접었을 때, 펼쳐서 가로로 돌렸을 때): 실습 화면을 조금 길게 두고 위아래로 밀어 본다 */
+@media(max-height:600px) and (pointer:coarse){.works{min-height:600px}.works .pj-pop{top:auto!important;bottom:6px;max-height:calc(100vh*.46)!important}}
+@media(max-width:620px){.works .dv-bar{position:relative}.works .dv .w-popw:has(.dv-sh){position:static}.works .dv .w-popw .w-menu.dv-sh{left:auto;right:0;top:auto}}
+@media(max-width:850px){.works .m-tools{flex-wrap:wrap}}
+@media(max-width:900px) and (pointer:coarse){.v-toast{top:70px;bottom:auto!important}}
+#trailPanel .b-arrow{pointer-events:none}
+@media(max-width:900px){.main-detail button[data-action=outside]{white-space:normal;overflow-wrap:anywhere;height:auto;min-width:0;max-width:calc(100vw - 780px)}}
+@media(max-width:850px){.main-detail button[data-action=outside]{max-width:none}}
+@media(max-width:480px){.training-actions{gap:3px!important}.training-actions button{padding:3px 5px;letter-spacing:-.4px}.training .m-link{padding:0 2px;margin:0;letter-spacing:-.4px}}

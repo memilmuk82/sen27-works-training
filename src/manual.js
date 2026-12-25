@@ -13,4 +13,4 @@ const manualPage={calShare:153,calUnshare:154,msgFolder:155,msgDrive:155,msgCont
 const manualUrl=k=>{const t=tasks[k],all=t.role&&t.by!=='관리자',b=manualBase[all?'공통':'관리자'],n=manualPage[k];return b&&n?(manualSlide[n]&&all?b.slice(0,-1)+manualSlide[n]:b+n):''};
 const manualTag=(k,cls)=>{const u=manualUrl(k);return u?'<a class="'+cls+'" href="'+u+'" target="_blank" rel="noopener" aria-label="'+html(tasks[k].title)+' 매뉴얼 '+manualPage[k]+'쪽, 새 탭에서 열림">매뉴얼 '+manualPage[k]+'쪽 보기</a>':''};
 /* 실습하는 동안 맨 위 막대에 보이는 링크 */
-function manualBar(k){document.querySelector('.training .m-link')?.remove();document.querySelector('.training-actions').insertAdjacentHTML('afterbegin',manualTag(k,'m-link'))}
+function manualBar(k){document.querySelector('.training .m-link')?.remove();document.querySelector('.training-actions').insertAdjacentHTML('afterbegin',manualTag(k,'m-link').replace('쪽 보기<','쪽<i> 보기</i><'))}
