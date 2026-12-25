@@ -3,7 +3,7 @@
 const dGuess=t=>'<p class="w-guess">추정 화면: '+t+'</p>';
 const dMonday='2026. 12. 21. (월)';
 /* --- 시작 상태 --- */
-const newDeep=ready=>({plus:false,dots:false,people:false,crew:false,tab:ready==='n-write'?1:0,td:-1,wide:['tools','room'].includes(ready)||nOn(ready),edit:null,ask:null,at:null,tags:[],evs:[],saw:{},invited:0,conf:{at:'게시판',sub:false,main:true,on:{b1:false,b2:true,a1:true},folds:['행정실','학급게시판']},from:''});
+const newDeep=ready=>({plus:false,dots:false,people:false,crew:false,tab:ready==='n-write'?1:0,td:-1,fd:newFold(),wide:['tools','room'].includes(ready)||nOn(ready),edit:null,ask:null,at:null,tags:[],evs:[],saw:{},invited:0,conf:{at:'게시판',sub:false,main:true,on:{b1:false,b2:true,a1:true},folds:['행정실','학급게시판']},from:''});
 const dClass=ready=>ready==='mention'?[{by:'학생 C',t:'[연습] 청소 당번표를 확인했습니다.',at:'오후 2:25'},{by:'학생 B',t:'[연습] 내일 실습 준비물은 무엇인가요?',at:'오후 2:30'}]:ready==='tools'?[{by:'학생 A',t:'[연습] 교실 청소 도구가 부족합니다.',at:'오후 2:30'}]:[];
 const dDirect=ready=>ready==='fix'?[{me:true,t:'[연습] 내일 3교시 수업 장소는 과학실입니다.',at:'오후 2:48',read:true},{me:true,t:'[연습] 교직원 협의회 자료를 확인해 주세요.',at:'오후 2:50'}]:[];
 const dCal=ready=>ready==='edit'?{ev:{title:'[연습] 학급 상담 시간',start:'오후 03:00',end:'오후 04:00',priv:false,who:['s1'],reply:'',rooms:[],rep:{l:'매주 월요일',u:'매주',n:1,w:[0],end:false},days:[14,21,28],alt:{}}}:{};
@@ -23,7 +23,7 @@ function dSide(r){
  const d=chat.dx,evs=d.evs.filter(e=>e.room===r.id),its=chat.todo.items.map((x,i)=>[x,i]).filter(([x])=>x.room===r.name);
  return '<div class="w-tabs w-stabs">'+dTabs.map((n,i)=>'<button type="button" class="'+(d.tab===i?'on':'')+'" aria-pressed="'+(d.tab===i)+'" data-w="side-tab" data-v="'+i+'">'+n+'</button>').join('')+'</div>'+
  (d.tab===1?'<div class="w-rcal"><header><span>오늘</span><b>2026.12</b>'+wBtn('room-ev','새 일정','새 일정','pri')+'</header><div class="g">'+[...'일월화수목금토'].map(x=>'<u>'+x+'</u>').join('')+[...Array(35)].map((_,i)=>{const n=i-1;return '<span class="'+(n<1||n>31?'off':'')+(n===21?' now':'')+(n===21&&evs.length?' has':'')+'">'+(n<1?30+n:n>31?n-31:n)+'</span>'}).join('')+'</div><h2>12.21 월</h2>'+(evs.map(e=>'<div class="ev"><i></i><span>'+e.s+' - '+e.e+'</span><b>'+html(e.t)+'</b></div>').join('')+(evs.length?dGuess('저장한 일정이 나오는 모습은 실제와 다를 수 있습니다.'):'<small>등록된 일정이 없습니다.</small>'))+'</div>':
- d.tab===0?nList(r):d.tab===2&&its.some(([,i])=>i===d.td)?nTodo(chat.todo.items[d.td]):d.tab===2?'<div class="w-rcal"><header><span>전체'+caret+'</span>'+wBtn('p-todo','할 일 쓰기','할 일 쓰기','pri')+'</header><h2>미분류 할 일 ('+its.filter(([x])=>x.done).length+'/'+its.length+')</h2>'+(its.map(([x,i])=>'<button type="button" class="ev" data-w="n-td" data-v="'+i+'"><i></i><b>'+html(x.title)+'</b></button>').join('')||'<small>등록된 할 일이 없습니다.</small>')+'</div>':
+ d.tab===0?nList(r):d.tab===3?dFolder(r):d.tab===4?fAside():d.tab===2&&its.some(([,i])=>i===d.td)?nTodo(chat.todo.items[d.td]):d.tab===2?'<div class="w-rcal"><header><span>전체'+caret+'</span>'+wBtn('p-todo','할 일 쓰기','할 일 쓰기','pri')+'</header><h2>미분류 할 일 ('+its.filter(([x])=>x.done).length+'/'+its.length+')</h2>'+(its.map(([x,i])=>'<button type="button" class="ev" data-w="n-td" data-v="'+i+'"><i></i><b>'+html(x.title)+'</b></button>').join('')||'<small>등록된 할 일이 없습니다.</small>')+'</div>':
  '<p>'+['등록된 노트가','','','등록된 폴더가','등록된 콘텐츠가'][d.tab]+' 없습니다.</p>');
 }
 const dNorm=t=>t.replace(/\s/g,'').toUpperCase();
@@ -93,7 +93,7 @@ function dDialog(){
 function dShut(w,t){
  if(t.closest('#trailPanel'))return false;const vd=chat.dr;const d=chat.dx,c=chat.cal,o=chat.todo;let was=false;
  const off=(on,keep,fn)=>{if(on&&!t.closest(keep)){fn();was=true}};
- off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');off(vd.nm,'.dv-nm,[data-w=dv-new]',()=>vd.nm=false);off(vd.sh,'.dv-sh,[data-w=dv-sh]',()=>vd.sh=false);off(vd.ctx,'.dv-ctx,[data-w=dv-more]',()=>vd.ctx=null);
+ off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(d.fd.nm,'.fd-nm,[data-w=fd-new]',()=>d.fd.nm=false);off(d.fd.more,'.w-menu.fd-more,[data-w=fd-more]',()=>d.fd.more=false);off(d.fd.sort,'.w-menu.fd-sort,[data-w=fd-sort]',()=>d.fd.sort=false);off(c.cm,'.c-cm,[data-w=cal-more]',()=>c.cm=null);off(c.set?.pm,'.cs-pop,[data-w=cs-pm]',()=>c.set.pm='');off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');off(vd.nm,'.dv-nm,[data-w=dv-new]',()=>vd.nm=false);off(vd.sh,'.dv-sh,[data-w=dv-sh]',()=>vd.sh=false);off(vd.ctx,'.dv-ctx,[data-w=dv-more]',()=>vd.ctx=null);
  return was;
 }
 function dEsc(){

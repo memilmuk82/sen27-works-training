@@ -1,0 +1,53 @@
+{"name":"calUnshare 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"msgContent 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"calShare 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"calShare 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"msgDrive 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"calUnshare 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"msgFolder 1366x768","status":"PASS","end":"DONE","bad":""}
+{"name":"msgContent 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"calShare 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"msgDrive 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"calUnshare 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"msgFolder 1920x1080","status":"PASS","end":"DONE","bad":""}
+{"name":"msgContent 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"msgDrive 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"calUnshare 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"calShare 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"msgFolder 1024x600","status":"PASS","end":"DONE","bad":""}
+{"name":"calUnshare 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgContent 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"calShare 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgDrive 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"msgFolder 768x1024","status":"PASS","end":"DONE","bad":""}
+{"name":"X 연구부 교사 B를 고름","status":"PASS","got":[true,""]}
+{"name":"X 고칠 수 있는 권한으로 저장","status":"PASS","got":[true,""]}
+{"name":"msgContent 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"msgDrive 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 캘린더 공개를 켬","status":"PASS","got":[true,""]}
+{"name":"X 일시만 조회로 저장","status":"PASS","got":[true,""]}
+{"name":"X 멤버 없이 저장","status":"PASS","got":[true,""]}
+{"name":"msgFolder 375x812","status":"PASS","end":"DONE","bad":""}
+{"name":"X 빼지 않고 저장","status":"PASS","got":[true,""]}
+{"name":"X 다른 사람을 뺌","status":"PASS","got":[true,""]}
+{"name":"X 읽지 않고 답함","status":"PASS","got":[true,""]}
+{"name":"X 초안으로 이동","status":"PASS","got":[true,""]}
+{"name":"X 취소하면 바뀌지 않고, 저장하면 다시 열어도 남는다","status":"PASS","got":[1,2]}
+{"name":"X 폴더 이름이 다름","status":"PASS","got":[true,""]}
+{"name":"X 다른 방에 만듦","status":"PASS","got":[true,""]}
+{"name":"X 초안을 올림","status":"PASS","got":[true,""]}
+{"name":"X 한 사람을 두 번 넣을 수 없다","status":"PASS","got":[0,1]}
+{"name":"X 폴더 밖에 올림","status":"PASS","got":[true,""]}
+{"name":"X 설정 화면에서 다른 날짜와 일정쓰기로 나가기","status":"PASS","got":[0,1]}
+{"name":"X 체크하지 않으면 드라이브 목록에 없다","status":"PASS","got":[0,0]}
+{"name":"X Escape와 바깥 누르기로 메뉴 닫기","status":"PASS","got":[0,0,0,2]}
+{"name":"X 학급방 콘텐츠는 비어 있고 링크로 바꿀 수 있다","status":"PASS","got":true}
+{"name":"X 매뉴얼 주소 calShare","status":"PASS","got":true}
+{"name":"X 매뉴얼 주소 calUnshare","status":"PASS","got":true}
+{"name":"X 매뉴얼 주소 msgFolder","status":"PASS","got":true}
+{"name":"X 매뉴얼 주소 msgDrive","status":"PASS","got":true}
+{"name":"X 체크를 풀면 드라이브에서 사라지고, 파일은 그대로","status":"PASS","got":[false,0]}
+{"name":"X 목록의 순서와 보낸 사람","status":"PASS","got":2}
+{"name":"X 매뉴얼 주소 msgContent","status":"PASS","got":true}
+{"name":"X 정렬, 선택, 같은 이름, 빈 이름","status":"PASS","got":[true,true,"2개 선택됨",true]}
+PASS 52 / 52

@@ -11,7 +11,7 @@ function fAside(){
  const x=chat.fx,l=(chat.msgs[chat.room]||[]).map((m,i)=>({m,i})).filter(o=>o.m.f).reverse();
  return '<div class="w-tabs"><button type="button" class="w-pnl'+(x.pf?' on':'')+'" data-w="pf" data-v="" aria-haspopup="menu" aria-expanded="'+x.pf+'">'+x.panel+caret+'</button>'+wi('redo')+'</div>'+
   (x.pf?'<div class="w-pfm" role="menu" aria-label="자료 종류">'+fPanels.map(n=>'<button type="button" role="menuitem" class="'+(n===x.panel?'on':'')+'" data-w="pf-at" data-v="'+n+'">'+n+'</button>').join('')+'</div>':'')+
-  (x.panel==='파일'&&l.length?'<div class="w-files">'+l.map(({m,i})=>'<div class="w-frow"><i></i>'+fPdf(36,48)+'<span><b>'+html(m.f)+'</b><small>기간 : ~'+m.till+' / '+FI[m.f].size+'</small><small>교사 A 등록</small></span>'+wBtn('go-msg',m.f+' 메시지로 이동','메시지로 이동','w-go',i)+wBtn('etc','더보기',wi('more'),'plain')+'</div>').join('')+'</div>':'<p>'+wBlank+(x.panel==='사진/동영상'?'사진 또는 동영상이':x.panel+(x.panel==='파일'||x.panel==='템플릿'?'이':'가'))+' 없습니다.</p>');
+  (x.panel==='파일'&&l.length?'<div class="w-files">'+'<p class="w-mon">2026. 12.</p>'+l.map(({m,i})=>'<div class="w-frow"><i></i>'+fPdf(36,48)+'<span><b>'+html(m.f)+'</b><small>기간 : ~'+m.till+' / '+FI[m.f].size+'</small><small>'+wBy(m,roomOf(chat.room))+' 등록</small></span>'+wBtn('go-msg',m.f+' 메시지로 이동','메시지로 이동','w-go',i)+wBtn('etc','더보기',wi('more'),'plain')+'</div>').join('')+'</div>':'<p>'+wBlank+(x.panel==='사진/동영상'?'사진 또는 동영상이':x.panel+(x.panel==='파일'||x.panel==='템플릿'?'이':'가'))+' 없습니다.</p>');
 }
 const fHits=()=>{const q=chat.query.replace(/\s/g,'');return q?wRooms(chat.who).flatMap(r=>chat.msgs[r.id].map((m,i)=>({r,m,i})).filter(o=>o.m.f&&o.m.f.includes(q))):[]};
 const fOnly=()=>!!chat.results&&!chat.results.length&&fHits().length>0;
