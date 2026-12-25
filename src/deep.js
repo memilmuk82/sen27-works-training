@@ -93,7 +93,7 @@ function dDialog(){
 function dShut(w,t){
  if(t.closest('#trailPanel'))return false;const vd=chat.dr;const d=chat.dx,c=chat.cal,o=chat.todo;let was=false;
  const off=(on,keep,fn)=>{if(on&&!t.closest(keep)){fn();was=true}};
- off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(d.fd.nm,'.fd-nm,[data-w=fd-new]',()=>d.fd.nm=false);off(d.fd.more,'.w-menu.fd-more,[data-w=fd-more]',()=>d.fd.more=false);off(d.fd.sort,'.w-menu.fd-sort,[data-w=fd-sort]',()=>d.fd.sort=false);off(c.cm,'.c-cm,[data-w=cal-more]',()=>c.cm=null);off(c.set?.pm,'.cs-pop,[data-w=cs-pm]',()=>c.set.pm='');off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');off(vd.nm,'.dv-nm,[data-w=dv-new]',()=>vd.nm=false);off(vd.sh,'.dv-sh,[data-w=dv-sh]',()=>vd.sh=false);off(vd.ctx,'.dv-ctx,[data-w=dv-more]',()=>vd.ctx=null);
+ off(d.plus,'.w-plus,[data-w=plus]',()=>d.plus=false);off(d.dots,'.w-dotm,[data-w=dots]',()=>d.dots=false);off(d.fd.nm,'.fd-nm,[data-w=fd-new]',()=>d.fd.nm=false);off(d.fd.more,'.w-menu.fd-more,[data-w=fd-more]',()=>d.fd.more=false);off(d.fd.sort,'.w-menu.fd-sort,[data-w=fd-sort]',()=>d.fd.sort=false);off(c.cm,'.c-cm,[data-w=cal-more]',()=>c.cm=null);off(c.mk,'.c-add,[data-w=ca-plus]',()=>c.mk=null);off(c.set?.pal,'.ca-pal,.ca-col',()=>c.set.pal=false);off(c.set?.pm,'.cs-pop,[data-w=cs-pm]',()=>c.set.pm='');off(c.repm,'.c-repw',()=>c.repm=false);off(o.drop,'.t-pick',()=>o.drop='');off(vd.nm,'.dv-nm,[data-w=dv-new]',()=>vd.nm=false);off(vd.sh,'.dv-sh,[data-w=dv-sh]',()=>vd.sh=false);off(vd.ctx,'.dv-ctx,[data-w=dv-more]',()=>vd.ctx=null);
  return was;
 }
 function dEsc(){

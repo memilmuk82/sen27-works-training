@@ -1,6 +1,7 @@
 /* 캘린더 공유와 폴더·콘텐츠 탭 과제 (매뉴얼 153~156쪽) */
 const csNow=()=>cl().set,csHas=id=>csNow()?.mem.find(m=>m.id===id),csDone=()=>cl().shared,csIn=()=>csDone()||cl().mode==='set',csNames=l=>l.map(m=>csOf(m.id)).map(p=>p.d+' '+p.n).join(', ');
 const csWay=[{target:W('cal-more'),text:'왼쪽 내 캘린더에서 [기본] 줄의 점 3개를 누릅니다.',why:'실제 화면에서는 이 줄에 마우스를 올려야 점 3개가 보입니다.',done:()=>!!cl().cm||csIn()},{target:W('cs-open'),keep:'.c-cm button',text:'캘린더 설정을 누릅니다.',done:csIn}];
+const CM='[연습] 2027 학사일정',cmNorm=t=>(t||'').replace(/\s/g,''),cmDone=()=>cl().made.length>0,cmIn=()=>cmDone()||!!csNow()?.add;
 const fdNow=()=>dx().fd,fdFold=()=>dr().items.find(x=>x.p==='rf'&&x.k==='dir'&&x.n===FD&&!x.bin),fdFile=()=>dr().items.find(x=>x.mine&&x.src===F1&&x.p===fdFold()?.id),fdTab={target:W('side-tab','3'),text:'오른쪽 탭에서 폴더를 누릅니다.',done:()=>dx().tab===3&&chat.room==='fest'||!!fdFile()};
 const fdAt=q=>()=>chat.room==='fest'&&dx().tab===3&&fdNow().at===fdFold()?.id?q():dx().tab!==3?W('side-tab','3'):W('fd-open',fdFold()?.id||'x');
 const ctHit=()=>chat.room==='fest'&&fx().by==='panel'&&fx().hit!==null&&chat.msgs.fest[fx().hit]?.f===F1;
@@ -50,5 +51,21 @@ Object.assign(tasks,{
    {target:W('pf'),text:'사진/동영상을 누릅니다.',done:()=>fx().pf||fx().panel==='파일'||told('ask')},
    {target:W('pf-at','파일'),keep:'.w-pfm button',text:'파일을 누릅니다.',done:()=>fx().panel==='파일'||told('ask')},
    {target:'.w-files [aria-label^="회의안_최종"]',keep:'.w-frow b',text:'회의안_최종.pdf 줄에서 메시지로 이동을 누릅니다.',why:'실제 화면에서는 파일 줄에 마우스를 올려야 단추가 보입니다.',done:()=>ctHit()||told('ask')},
-   {target:'.w-bub.hit',keep:'.w-msg:has(.hit)+.w-msg .w-bub',text:'표시된 파일 바로 아래 메시지에서 부탁한 것은 무엇인가요?',ask:{id:'ask',no:'파일 바로 아래에 이어진 메시지를 읽어 보세요.',a:[['색지를 더 사기'],['금요일까지 의견 주기',1],['회의실 예약하기']]},done:()=>told('ask')}]}
+   {target:'.w-bub.hit',keep:'.w-msg:has(.hit)+.w-msg .w-bub',text:'표시된 파일 바로 아래 메시지에서 부탁한 것은 무엇인가요?',ask:{id:'ask',no:'파일 바로 아래에 이어진 메시지를 읽어 보세요.',a:[['색지를 더 사기'],['금요일까지 의견 주기',1],['회의실 예약하기']]},done:()=>told('ask')}]},
+ /* 관리자 매뉴얼에 있지만 관리자 화면이 아니라 일반 캘린더에서 한다. by: 실습 목록과 매뉴얼의 역할 */
+ calMake:{role:'교사',by:'관리자',app:'cal',ready:'calnew',title:'학교 공유 캘린더 만들기',desc:'일반 캘린더에서 학사일정 캘린더를 만들고, 운영 담당자와 볼 사람을 정합니다.',end:'공유 캘린더를 만들었습니다. 만든 사람은 캘린더와 일정을 모두 관리합니다. 캘린더 설정에서 공유 멤버와 권한을 다시 확인할 수 있습니다.',failTitle:'만든 캘린더가 과제와 다릅니다',
+  wrong:()=>{const m=cl().made[0];if(!m)return '';const p=id=>m.mem.find(x=>x.id===id)?.perm,x=m.mem.filter(y=>!['m2','m3'].includes(y.id));return cmNorm(m.n)!==cmNorm(CM)?'캘린더 이름이 ‘'+m.n+'’입니다. '+CM+' 이름으로 만들어야 합니다.':x.length?csNames(x)+'에게도 공유했습니다. 저장하기 전에 이름과 부서를 확인하세요.':!p('m2')||!p('m3')?'공유할 멤버를 빠뜨리고 저장했습니다. 교무부 교사 B와 교육정보부 교사 C를 모두 넣어야 합니다.':p('m2')!=='edit'?'운영 담당자 교사 B의 권한이 ‘'+csPerm[p('m2')][0]+'’입니다. 일정 관리로 정해야 합니다.':p('m3')!=='view'?'교사 C의 권한이 ‘'+csPerm[p('m3')][0]+'’입니다. 볼 수만 있게 정해야 합니다.':''},
+  fix:()=>{const s=csNow(),x=s?.mem.find(m=>!['m2','m3'].includes(m.id));return !s?.add?null:s.ask?[W('ca-stay'),'확인을 누르면 입력한 내용이 사라집니다. 이어서 만들려면 취소를 누르세요.','.ca-ask *']:x?[W('cs-off',x.id),csNames([x])+'입니다. 오른쪽 ×를 눌러 빼고 '+(csHas('m2')?'교육정보부 교사 C':'교무부 교사 B')+'를 고르세요.','.cs-mem span']:null},
+  steps:[
+   {target:W('ca-plus'),text:'왼쪽 내 캘린더 옆의 +를 누릅니다.',why:'관리자 화면이 아니라 일반 캘린더에서 만듭니다.',done:()=>!!cl().mk||cmIn()},
+   {target:W('ca-open'),keep:'.c-cm button',text:'캘린더 추가를 누릅니다.',done:cmIn},
+   {target:'.cs-name',keep:'.ca-col,.ca-pal',text:'캘린더명에 '+CM+'을 입력합니다.',done:()=>cmDone()||cmNorm(csNow()?.name)===cmNorm(CM)},
+   {target:'.cs-find:not(.cs-name)',text:'공유 멤버 칸에 교사 B를 입력합니다.',why:'학사일정을 함께 고칠 운영 담당자입니다.',done:()=>cmDone()||!!csHas('m2')||!!csLook()?.some(p=>p.id==='m2')},
+   {target:W('cs-pick','m2'),keep:'.cs-drop button',text:'이름과 부서를 보고 교무부 교사 B를 누릅니다.',done:()=>cmDone()||!!csHas('m2')},
+   {target:W('cs-pm','m2'),keep:'.cs-mem span',text:'교사 B 오른쪽의 권한을 누릅니다.',done:()=>cmDone()||csNow()?.pm==='m2'||csHas('m2')?.perm==='edit'},
+   {target:()=>csNow()?.pm==='m2'?W('cs-to','edit'):W('cs-pm','m2'),keep:'.cs-pop button',text:'일정 관리를 고릅니다.',why:'운영 담당자가 일정을 만들고 고칠 수 있습니다. 멤버는 바꿀 수 없습니다.',done:()=>cmDone()||csHas('m2')?.perm==='edit'},
+   {target:'.cs-find:not(.cs-name)',text:'공유 멤버 칸에 교사 C를 입력합니다.',why:'일정을 보기만 할 사람입니다.',done:()=>cmDone()||!!csHas('m3')||!!csLook()?.some(p=>p.id==='m3')},
+   {target:W('cs-pick','m3'),keep:'.cs-drop button',text:'교육정보부 교사 C를 누릅니다.',done:()=>cmDone()||!!csHas('m3')},
+   {target:'.cs-mem',text:'이 캘린더의 일정을 고칠 수 없는 사람은 누구인가요?',ask:{id:'who',no:'이름 오른쪽의 권한을 보세요. ‘조회’는 볼 수만 있습니다.',a:[['교사 A'],['교사 B'],['교사 C',1]]},done:()=>told('who')||cmDone()},
+   {target:W('cs-save'),keep:'.cs-mem span,.cs-mem em',text:'맨 아래 저장을 누릅니다.',done:cmDone}]}
 });

@@ -9,8 +9,8 @@ const manualPage={calShare:153,calUnshare:154,msgFolder:155,msgDrive:155,msgCont
  svcFind:8,mailRead:19,mailTo:20,mailReply:21,mailFile:22,mailCheck:23,bookOrg:98,bookFind:99,
  noteWrite:137,noteFind:140,noteSend:142,noteReply:144,msgTodo:145,msgProject:147,driveFolder:100,driveShare:104,driveLink:107,
  projOpen:112,projTask:116,projDone:118,projLink:120,projFind:124,projMember:125,projMaster:127,projField:130,projFilter:131,projJoin:132,projNew:133,projCopy:134,
- org:4,member:6,leader:7,group:8,groupInfo:9,perm:10,lookup:11,category:12,board:13,limit:14,calFind:16,calendar:17,booking:18};
-const manualUrl=k=>{const b=manualBase[tasks[k].role?'공통':'관리자'],n=manualPage[k];return b&&n?(manualSlide[n]&&tasks[k].role?b.slice(0,-1)+manualSlide[n]:b+n):''};
+ org:4,member:6,leader:7,group:8,groupInfo:9,perm:10,lookup:11,category:12,board:13,limit:14,calMake:15,calFind:16,calendar:17,booking:18};
+const manualUrl=k=>{const t=tasks[k],all=t.role&&t.by!=='관리자',b=manualBase[all?'공통':'관리자'],n=manualPage[k];return b&&n?(manualSlide[n]&&all?b.slice(0,-1)+manualSlide[n]:b+n):''};
 const manualTag=(k,cls)=>{const u=manualUrl(k);return u?'<a class="'+cls+'" href="'+u+'" target="_blank" rel="noopener" aria-label="'+html(tasks[k].title)+' 매뉴얼 '+manualPage[k]+'쪽, 새 탭에서 열림">매뉴얼 '+manualPage[k]+'쪽 보기</a>':''};
 /* 실습하는 동안 맨 위 막대에 보이는 링크 */
 function manualBar(k){document.querySelector('.training .m-link')?.remove();document.querySelector('.training-actions').insertAdjacentHTML('afterbegin',manualTag(k,'m-link'))}

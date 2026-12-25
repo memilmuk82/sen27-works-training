@@ -53,7 +53,7 @@ rep("function paint(scroll=false){","let pressing=false;for(const [n,v] of [['po
 rep("window.addEventListener('resize',arrange);","window.addEventListener('resize',arrange);document.addEventListener('scroll',e=>{if(!panel.contains(e.target))arrange()},true);");
 /* 실습 선택 화면 */
 const a=s.indexOf(" const list=main.querySelector('.unit-list');"),z=s.indexOf(" const intro=main.querySelector('.intro');");if(a<0||z<a)throw Error('portal');
-s=s.slice(0,a)+` const box=who=>Object.entries(tasks).filter(([,t])=>(t.role||'관리자')===who).map(([k,t])=>'<div class="task-box"><button class="guided-task" data-trail-start="'+k+'"><b>'+html(t.title)+'</b><span>'+html(t.desc)+'</span><small>'+t.steps.length+'단계 · 초기 상태로 시작</small></button>'+manualTag(k,'task-manual')+'</div>').join('');
+s=s.slice(0,a)+` const box=who=>Object.entries(tasks).filter(([,t])=>(t.by||t.role||'관리자')===who).map(([k,t])=>'<div class="task-box"><button class="guided-task" data-trail-start="'+k+'"><b>'+html(t.title)+'</b><span>'+html(t.desc)+'</span><small>'+t.steps.length+'단계 · 초기 상태로 시작</small></button>'+manualTag(k,'task-manual')+'</div>').join('');
  main.querySelector('h2').remove();main.querySelector('.unit-list').remove();
  const about={관리자:'조직·그룹·서비스 권한·게시판·설비 설정',교사:'메시지·노트·메일·게시판·캘린더·할 일·설문·드라이브·프로젝트로 안내하고 요청하기',학생:'안내에 답장하고, 일정·할 일·설문에 응답하기'};
  main.querySelectorAll('.role-card').forEach(c=>{const who=c.querySelector('b').textContent;c.disabled=false;c.removeAttribute('data-go');c.dataset.role=who;c.querySelector('p').textContent=about[who]});
