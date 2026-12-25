@@ -20,7 +20,9 @@ const small=()=>touchy&&(innerWidth<=640||innerHeight<=600);
 const dockAsk=()=>{const on=small()&&!!panel.querySelector('.b-ask');panel.classList.toggle('dock',on);return on};
 /* 단계가 바뀐 뒤 누를 곳이 처음 나타났을 때 한 번만 옮긴다. 그 뒤에는 사용자가 민 자리를 지킨다 */
 let shown=[];
-function showStep(m){const id=trail.i+m.tagName+(m.dataset.w||m.dataset.action||m.id)+(m.dataset.v||'');if(!touchy||pressing||shown[0]===trail&&shown[1]===id)return;shown=[trail,id];reveal(m)}
+/* PC에서도 누를 곳이 창 안쪽 아래에 가려 있으면 보이게 옮긴다 */
+const hidIn=m=>{const d=m.closest('#overlay .dialog-body');if(!d)return false;const a=m.getBoundingClientRect(),b=d.getBoundingClientRect();return a.bottom>b.bottom||a.top<b.top};
+function showStep(m){const id=trail.i+m.tagName+(m.dataset.w||m.dataset.action||m.id)+(m.dataset.v||'');if(!touchy&&!hidIn(m)||pressing||shown[0]===trail&&shown[1]===id)return;shown=[trail,id];reveal(m)}
 function reveal(m){
  const pad=14,room=dockAsk()?panel.offsetHeight+12:0;
  for(let p=m.parentElement;p;p=p.parentElement){
