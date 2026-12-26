@@ -92,7 +92,7 @@ function wDriveClick(w,v){
  else if(w==='dv-tick'){s.sel=s.sel.includes(v)?s.sel.filter(x=>x!==v):[...s.sel,v];render()}
  else if(w==='dv-all'){s.sel=s.sel.length?[]:dvRows().map(x=>x.id);render()}
  /* 이름을 한 번 누르면 선택, 이어서 한 번 더 누르면 연다 */
- else if(w==='dv-open'){const now=Date.now(),two=s.last?.id===v&&now-s.last.t<700,x=dvOf(v);s.last=two?null:{id:v,t:now};if(!two){s.sel=[v];render();return}if(x.bin){notify('휴지통의 항목은 복원한 뒤 열 수 있습니다.');return}if(x.k==='dir')dvGo(v);else{s.pv=v;s.did.pv=v}render()}
+ else if(w==='dv-open'){const now=Date.now(),two=s.last?.id===v&&now-s.last.t<(matchMedia('(pointer:coarse)').matches?1500:1000),x=dvOf(v);s.last=two?null:{id:v,t:now};if(!two){s.sel=[v];render();return}if(x.bin){notify('휴지통의 항목은 복원한 뒤 열 수 있습니다.');return}if(x.k==='dir')dvGo(v);else{s.pv=v;s.did.pv=v}render()}
  else if(w==='dv-pv-x'){s.pv='';render()}
  else if(w==='dv-mk-x'){s.mk=null;render()}
  else if(w==='dv-mk-ok'){const m=s.mk;let n=m.t.trim(),p=m.k==='ren'?dvOf(m.id).p:s.at;if(!n){notify('이름을 입력하세요.');$('#dvName').focus();return}if(m.k==='txt'&&!/\.txt$/.test(n))n+='.txt';if(!dvFree(n,p,m.id)){notify('같은 이름이 이미 있습니다. 다른 이름을 쓰세요.');$('#dvName').focus();return}

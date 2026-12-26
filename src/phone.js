@@ -22,7 +22,9 @@ const dockAsk=()=>{const on=small()&&!!panel.querySelector('.b-ask');panel.class
 let shown=[];
 /* PC에서도 누를 곳이 창 안쪽 아래에 가려 있으면 보이게 옮긴다 */
 const hidIn=m=>{const d=m.closest('#overlay .dialog-body');if(!d)return false;const a=m.getBoundingClientRect(),b=d.getBoundingClientRect();return a.bottom>b.bottom||a.top<b.top};
-function showStep(m){const id=trail.i+m.tagName+(m.dataset.w||m.dataset.action||m.id)+(m.dataset.v||'');if(!touchy&&!hidIn(m)||pressing||shown[0]===trail&&shown[1]===id)return;shown=[trail,id];reveal(m)}
+function showStep(m){const id=trail.i+m.tagName+(m.dataset.w||m.dataset.action||m.id)+(m.dataset.v||'');if(!touchy&&!hidIn(m)||pressing||shown[0]===trail&&shown[1]===id)return;shown=[trail,id];reveal(m);
+ /* 글을 쓰고 Enter를 누르면 화면을 두 번 그리므로, 다 그린 뒤 한 번 더 맞춘다 */
+ requestAnimationFrame(()=>{const n=document.querySelector('.trail-target');if(n&&!pressing&&shown[1]===id){reveal(n);arrange()}})}
 function reveal(m){
  const pad=14,room=dockAsk()?panel.offsetHeight+12:0;
  for(let p=m.parentElement;p;p=p.parentElement){

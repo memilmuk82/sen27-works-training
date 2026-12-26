@@ -5,7 +5,7 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
 const [,,URL_,only='all',size='all',shot]=process.argv,rd=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),out=path.join(__dirname,'r11_phone');fs.mkdirSync(out,{recursive:true});
 const V={g360:[360,650],g384:[384,700],g412:[412,760],g22:[360,750],g21:[360,710],fold5C:[344,752],fold6C:[369,775],foldC:[416,527],
  fold5O:[690,700],fold5L:[829,560],fold6O:[707,693],fold6L:[823,577],ultraO:[752,705],ultraL:[835,622],foldO:[616,686],foldL:[816,486],triO:[864,504],
- i390:[390,664],i393:[393,672],i402:[402,694],i420:[420,732],i440:[440,776],duoC:[466,500],duoO:[626,740],duoL:[890,480],pc1024:[1024,600],pc1366:[1366,657],pc1536:[1536,730]};
+ i390:[390,664],i393:[393,672],i402:[402,694],i420:[420,732],i440:[440,776],duoC:[466,500],duoO:[626,740],duoL:[890,480],triP:[634,734],duo2O:[669,801],duo2L:[951,523],z320:[320,560],gBarL:[780,290],iBarL:[750,330],fold8CL:[657,290],duoCL:[678,340],pc1024:[1024,600],pc1366:[1366,657],pc1536:[1536,730]};
 const S={},from={};for(const f of ['board','msg','plan','files','deep','mail','note','proj','share']){let s=rd(`regress_${f}.js`);if(f==='files'){let t=rd('regress_plan.js');const a=s.indexOf('const S={'),z=s.indexOf('\n`;',a);const p=t.indexOf('const S={');s=t.slice(0,p)+s.slice(a,z)+'\nconst prog='}
  const i=0,z=s.indexOf('\nconst S='),j=s.indexOf('\nconst ',z+5);const r=new Function('require','process','__dirname',s.slice(i,j)+';return S')(require,process,__dirname);for(const k in r){S[k]=r[k];from[k]=f}}
 const cs=rd('regress_cancel.js');const T=new Function(cs.slice(cs.indexOf('const A='),cs.indexOf('/* 확인 실습은'))+';return T')();

@@ -62,3 +62,18 @@
 @media(min-width:641px) and (max-width:850px){.w-acts{position:relative}.w-popw:has(.w-pop){position:static}.w-acts .w-pop{left:0;right:auto;width:min(416px,100%);box-sizing:border-box}}
 @media(max-width:640px){.t-det header{margin-right:0}.works .w-found .k-rh{margin:0;padding:0}}
 @media(max-width:380px){.w-listbar{gap:5px}.w-listbar>span{padding:0 7px}.w-listbar em{padding-right:0}.w-listbar em svg{margin:0 4px 0 12px}.t-dlg .w-drop span,.t-dlg .w-drop small{min-width:0;overflow:hidden;text-overflow:ellipsis}.t-due button:not(.plain){padding:0 6px}.t-due~*{padding-left:5px!important;padding-right:5px!important;font-size:13px!important;letter-spacing:-.4px}}
+/* 휴대폰을 가로로 든 낮은 화면: 떠 있는 창과 메뉴를 화면 안에 넣고, 대화상자는 통째로 민다 */
+@media(max-height:480px) and (pointer:coarse){
+ .c-det,.works .w-menu,.c-cm{max-height:calc(100vh - 56px);overflow-y:auto;box-sizing:border-box}
+ .w-conv.pf .w-file{height:340px}
+ #overlay{place-items:start center;padding:8px 22px}
+ #overlay .dialog,.org-dialog{height:auto!important;max-height:none!important}
+ #overlay .dialog .dialog-body{flex:none!important;max-height:none;overflow:visible!important}
+ .works:has(.w-conv.pf){min-height:860px}.n-ls{min-height:130px}.t-body{flex:none;overflow:visible}
+}
+/* 글자를 크게 보는 휴대폰(320px) */
+@media(max-width:340px){.appbar{padding:0 10px}.appbar .hamburger{margin-right:8px}.appbar b{font-size:17px}.w-apps .plain{font-size:12px;letter-spacing:-.4px}}
+@media(pointer:coarse){.training .m-link{align-self:stretch;min-height:28px}.task-manual{min-height:32px;box-sizing:border-box;display:inline-flex;align-items:center}}
+/* 폭이 어중간한 화면(펼친 듀오 등)의 캘린더 추가: 제목 아래에 칸을 쌓는다 */
+@media(min-width:641px) and (max-width:780px){.cs section{display:block;padding:8px 0 14px}.works .cs h1{margin-bottom:16px}.cs-in{padding-left:16px}.cs-mem p{padding:0 8px}.cs-mem em{flex-basis:142px}.cs-pop{left:auto;right:-10px}}
+@media(max-width:340px){.w-apps{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding-left:8px!important;padding-right:8px!important;overflow-x:hidden}.w-apps .plain{min-width:0}.m-wb{overflow-x:hidden}.m-wb .ad2{letter-spacing:-.6px;white-space:normal}.w-bar{gap:6px;padding-left:10px;padding-right:8px}.w-tools{gap:6px}.pj-tl .rt{overflow-x:hidden}.pj-tl .rt header{font-size:8px;letter-spacing:-.6px}.pj-tl .rt header *{min-width:0;padding:0}.works .w-bar form,.works .w-bar .w-find{min-width:0!important;flex:1 1 0;padding-left:8px;padding-right:4px}.w-bar .w-tools{margin-left:4px}.w-bar .w-tools button{padding-left:3px;padding-right:3px;min-width:0}.w-tools>.w-av:nth-child(n+3){display:none}}
